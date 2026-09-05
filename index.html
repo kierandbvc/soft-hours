@@ -357,19 +357,125 @@
     box-shadow: 0 0 10px color-mix(in srgb, var(--green) 25%, transparent);
   }
 
-  .lofi-card { cursor: pointer; }
-  .lofi-card:hover { border-color: var(--gold) !important; }
-  .lofi-btn {
+  .radio-card {
+    cursor: pointer;
+    --accent: var(--gold);
+  }
+  .radio-card:hover { border-color: var(--gold) !important; }
+  .radio-btn {
     border-color: var(--gold) !important;
     background: color-mix(in srgb, var(--gold) 12%, transparent) !important;
     color: var(--gold) !important;
   }
-  .lofi-desc {
+  .radio-btn svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+  }
+  .radio-btn .radio-dial {
+    fill: currentColor;
+    stroke: none;
+  }
+  .radio-desc {
     font-size: 0.65rem;
     letter-spacing: 0.12em;
     color: var(--mist);
     margin-top: 4px;
     text-align: right;
+  }
+
+  .atmosphere-panel {
+    position: fixed;
+    top: 16px;
+    left: 20px;
+    z-index: 90;
+    width: min(230px, calc(100vw - 88px));
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    border: 1px solid var(--rim);
+    border-radius: 14px;
+    color: var(--soft);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    overflow: hidden;
+  }
+  .atmosphere-panel[open] {
+    background: color-mix(in srgb, var(--surface) 96%, transparent);
+    border-color: color-mix(in srgb, var(--gold) 45%, var(--rim));
+  }
+  .atmosphere-panel summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 10px 12px 9px;
+  }
+  .atmosphere-panel summary::-webkit-details-marker { display: none; }
+  .atmosphere-summary {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .atmosphere-icon {
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--gold) 65%, var(--rim));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 0.82rem;
+    flex-shrink: 0;
+    background: color-mix(in srgb, var(--gold) 10%, transparent);
+  }
+  .atmosphere-text {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .atmosphere-kicker {
+    font-size: 0.56rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mist);
+  }
+  .atmosphere-current {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.98rem;
+    letter-spacing: 0.04em;
+    color: var(--cream);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .atmosphere-controls {
+    border-top: 1px solid color-mix(in srgb, var(--rim) 70%, transparent);
+    padding: 10px 12px 12px;
+    display: grid;
+    gap: 9px;
+  }
+  .atmosphere-field {
+    display: grid;
+    gap: 4px;
+  }
+  .atmosphere-field span {
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mist);
+  }
+  .atmosphere-field select {
+    width: 100%;
+    border: 1px solid var(--rim);
+    border-radius: 8px;
+    background: var(--surface2);
+    color: var(--soft);
+    font: inherit;
+    font-size: 0.78rem;
+    padding: 6px 8px;
   }
 </style>
 <script>
@@ -418,6 +524,37 @@ document.addEventListener('DOMContentLoaded', shApply);
   <span class="tagline">ambient sound mixer</span>
   <button class="theme-btn" id="theme-btn" aria-label="Toggle light/dark mode" title="Toggle light/dark" onclick="shToggle()">☀️</button>
 </header>
+
+<details class="atmosphere-panel" id="atmosphere-panel">
+  <summary aria-label="Atmosphere controls">
+    <span class="atmosphere-summary">
+      <span class="atmosphere-icon" aria-hidden="true">✦</span>
+      <span class="atmosphere-text">
+        <span class="atmosphere-kicker">Atmosphere</span>
+        <span class="atmosphere-current" id="atmosphere-current">Auto</span>
+      </span>
+    </span>
+  </summary>
+  <div class="atmosphere-controls">
+    <label class="atmosphere-field">
+      <span>Season</span>
+      <select id="season-override" aria-label="Season">
+        <option value="auto">Auto</option>
+        <option value="spring">Spring</option>
+        <option value="summer">Summer</option>
+        <option value="autumn">Autumn</option>
+        <option value="winter">Winter</option>
+      </select>
+    </label>
+    <label class="atmosphere-field">
+      <span>Decorations</span>
+      <select id="decor-override" aria-label="Decorations">
+        <option value="auto">Auto</option>
+        <option value="none">None</option>
+      </select>
+    </label>
+  </div>
+</details>
 
 <div class="scene">
   <canvas id="scene-canvas"></canvas>
@@ -485,12 +622,20 @@ document.addEventListener('DOMContentLoaded', shApply);
     </div>
   </div>
 
-  <div class="card lofi-card" id="lofi-card">
+  <div class="card radio-card" id="radio-card">
     <div class="card-header">
-      <button class="toggle-btn lofi-btn" id="lofi-btn" aria-label="Open Lofi Girl">🎵</button>
-      <span class="card-title">Lofi Girl</span>
+      <button class="toggle-btn radio-btn" id="radio-btn" aria-label="Open Radio stream">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M7 8.5 17.5 4" />
+          <rect x="4" y="8" width="16" height="11" rx="2" />
+          <path d="M7.5 12h5" />
+          <path d="M7.5 15h4" />
+          <circle class="radio-dial" cx="16" cy="14" r="1.8" />
+        </svg>
+      </button>
+      <span class="card-title">Radio</span>
     </div>
-    <div class="lofi-desc">opens live stream ↗</div>
+    <div class="radio-desc">opens live stream ↗</div>
   </div>
 
 </div>
@@ -963,20 +1108,140 @@ function updateStatus() {
 
 const synthMap = { brown: makeBrownNoise, thunder: makeThunder, train: makeTrain, rain: makeRain, fire: makeFire };
 const localSounds = new Set(['rain', 'fire', 'train', 'thunder']);
+const VOLUME_STORAGE_PREFIX = 'softHoursVolume:';
+const ATMOSPHERE_STORAGE = {
+  season: 'softHoursAtmosphereSeason',
+  decor: 'softHoursAtmosphereDecor',
+};
+const SEASON_LABELS = {
+  spring: 'Spring',
+  summer: 'Summer',
+  autumn: 'Autumn',
+  winter: 'Winter',
+};
+const CELEBRATION_LABELS = {
+  samhain: 'Samhain',
+  yule: 'Midwinter',
+  imbolc: 'Imbolc',
+  ostara: 'Spring Equinox',
+  beltane: 'Beltane',
+  litha: 'Midsummer',
+  lughnasadh: 'Lughnasadh',
+  mabon: 'Harvest Home',
+};
 
-// Lofi Girl button
-document.getElementById('lofi-btn').addEventListener('click', function() {
+// Radio opens an external stream; it is not a local ambient sound channel.
+function openRadioStream() {
   window.open('https://www.youtube.com/@LofiGirl/streams', '_blank');
+}
+document.getElementById('radio-btn').addEventListener('click', function(event) {
+  event.stopPropagation();
+  openRadioStream();
 });
-document.getElementById('lofi-card').addEventListener('click', function() {
-  window.open('https://www.youtube.com/@LofiGirl/streams', '_blank');
-});
+document.getElementById('radio-card').addEventListener('click', openRadioStream);
+
+function volumeStorageKey(sound) {
+  return VOLUME_STORAGE_PREFIX + sound;
+}
+
+function restoreStoredVolume(sound, slider) {
+  try {
+    const saved = localStorage.getItem(volumeStorageKey(sound));
+    if (saved === null) return;
+    const value = Number(saved);
+    if (Number.isFinite(value) && value >= 0 && value <= 100) slider.value = String(value);
+  } catch(e) {}
+}
+
+function saveStoredVolume(sound, slider) {
+  try { localStorage.setItem(volumeStorageKey(sound), slider.value); } catch(e) {}
+}
+
+function storedAtmosphereChoice(key, allowed, fallback) {
+  try {
+    const saved = localStorage.getItem(key);
+    return allowed.includes(saved) ? saved : fallback;
+  } catch(e) {
+    return fallback;
+  }
+}
+
+let seasonChoice = storedAtmosphereChoice(ATMOSPHERE_STORAGE.season, ['auto', 'spring', 'summer', 'autumn', 'winter'], 'auto');
+let decorChoice = storedAtmosphereChoice(ATMOSPHERE_STORAGE.decor, ['auto', 'none'], 'auto');
+
+function automaticAtmosphere(now) {
+  const month = now.getMonth();
+  const day = now.getDate();
+  const md = month * 100 + day;
+  const season = month >= 2 && month <= 4 ? 'spring'
+    : month >= 5 && month <= 7 ? 'summer'
+    : month >= 8 && month <= 10 ? 'autumn'
+    : 'winter';
+  // Windows are intentionally preserved from the existing date-based system.
+  const sabbat = md >= 917 && md <= 1001 ? 'samhain'
+    : md >= 1107 && md <= 1122 ? 'yule'
+    : md >= 19 && md <= 103 ? 'imbolc'
+    : md >= 207 && md <= 221 ? 'ostara'
+    : md >= 317 && md <= 402 ? 'beltane'
+    : md >= 507 && md <= 522 ? 'litha'
+    : md >= 618 && md <= 702 ? 'lughnasadh'
+    : md >= 808 && md <= 823 ? 'mabon'
+    : null;
+  return { season, sabbat };
+}
+
+function currentAtmosphere(now) {
+  const automatic = automaticAtmosphere(now || new Date());
+  return {
+    season: seasonChoice === 'auto' ? automatic.season : seasonChoice,
+    sabbat: decorChoice === 'none' ? null : automatic.sabbat,
+    automaticSeason: automatic.season,
+    automaticSabbat: automatic.sabbat,
+  };
+}
+
+function updateAtmospherePanel() {
+  const seasonSelect = document.getElementById('season-override');
+  const decorSelect = document.getElementById('decor-override');
+  const currentEl = document.getElementById('atmosphere-current');
+  if (seasonSelect) seasonSelect.value = seasonChoice;
+  if (decorSelect) decorSelect.value = decorChoice;
+  if (!currentEl) return;
+
+  const atmosphere = currentAtmosphere(new Date());
+  const labelParts = [SEASON_LABELS[atmosphere.season]];
+  if (decorChoice !== 'none' && atmosphere.sabbat) {
+    labelParts.push(CELEBRATION_LABELS[atmosphere.sabbat]);
+  } else if (decorChoice === 'none') {
+    labelParts.push('No decorations');
+  }
+  currentEl.textContent = labelParts.join(' · ');
+}
+
+const seasonSelect = document.getElementById('season-override');
+const decorSelect = document.getElementById('decor-override');
+if (seasonSelect) {
+  seasonSelect.addEventListener('change', function() {
+    seasonChoice = seasonSelect.value;
+    try { localStorage.setItem(ATMOSPHERE_STORAGE.season, seasonChoice); } catch(e) {}
+    updateAtmospherePanel();
+  });
+}
+if (decorSelect) {
+  decorSelect.addEventListener('change', function() {
+    decorChoice = decorSelect.value;
+    try { localStorage.setItem(ATMOSPHERE_STORAGE.decor, decorChoice); } catch(e) {}
+    updateAtmospherePanel();
+  });
+}
+updateAtmospherePanel();
 
 cards.forEach(card => {
   const sound = card.dataset.sound;
-  if (!sound) return; // skip lofi-card (no sound, no slider)
+  if (!sound) return; // skip radio-card (external stream, no sound or slider)
   const btn   = card.querySelector('.toggle-btn');
   const slider = card.querySelector('input[type=range]');
+  restoreStoredVolume(sound, slider);
 
   btn.addEventListener('click', () => {
     ensureCtx();
@@ -996,6 +1261,7 @@ cards.forEach(card => {
   });
 
   slider.addEventListener('input', () => {
+    saveStoredVolume(sound, slider);
     if (!engines[sound]) return;
     const v = slider.value / 100;
     if (engines[sound].isAudioEl) {
@@ -1084,11 +1350,11 @@ function drawScene() {
   const anySound = p.size > 0;
 
   // ── Wheel of the Year: season & sabbat detection ───────────────────────────
-  const _nd=new Date(),_mo=_nd.getMonth(),_dy=_nd.getDate(),_md=_mo*100+_dy;
+  const _nd=new Date();
   const _hr=_nd.getHours(),_mn=_nd.getMinutes(),tod=_hr+_mn/60;
-  const season=_mo>=2&&_mo<=4?'spring':_mo>=5&&_mo<=7?'summer':_mo>=8&&_mo<=10?'autumn':'winter';
-  // Sabbat windows: 2 weeks before the date, 1 day after
-  const sabbat=_md>=917&&_md<=1001?'samhain':_md>=1107&&_md<=1122?'yule':_md>=19&&_md<=103?'imbolc':_md>=207&&_md<=221?'ostara':_md>=317&&_md<=402?'beltane':_md>=507&&_md<=522?'litha':_md>=618&&_md<=702?'lughnasadh':_md>=808&&_md<=823?'mabon':null;
+  const atmosphere = currentAtmosphere(_nd);
+  const season = atmosphere.season;
+  const sabbat = atmosphere.sabbat;
 
   c.clearRect(0, 0, W, H);
 
