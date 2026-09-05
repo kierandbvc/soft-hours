@@ -947,6 +947,99 @@
     color: var(--soft);
   }
 
+  @media (min-width: 721px) and (min-height: 821px) and (max-height: 950px) {
+    body {
+      padding: 16px 18px 18px;
+    }
+    .app-shell {
+      padding: 24px;
+    }
+    header {
+      margin-bottom: 20px;
+    }
+    .scene {
+      margin-bottom: 20px;
+    }
+    .credits {
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+  }
+
+  @media (min-width: 721px) and (max-height: 820px) {
+    body {
+      padding: 10px 14px;
+    }
+    .app-shell {
+      padding: 12px 18px 14px;
+    }
+    header {
+      padding: 8px clamp(24px, 4vw, 46px) 9px;
+      margin-bottom: 14px;
+    }
+    .wordmark {
+      font-size: clamp(2.15rem, 4.8vw, 3rem);
+    }
+    .tagline {
+      margin-top: 5px;
+    }
+    .scene {
+      height: 240px;
+      margin-bottom: 14px;
+      border-width: 8px;
+    }
+    .grid {
+      gap: 10px;
+    }
+    .card {
+      min-height: 142px;
+      padding: 13px 15px 14px;
+    }
+    .card-header {
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 1.06rem;
+    }
+    .toggle-btn {
+      width: 44px;
+      height: 44px;
+      font-size: 1.22rem;
+    }
+    .radio-btn {
+      width: 48px;
+      height: 48px;
+    }
+    .radio-desc {
+      margin-top: 8px;
+    }
+    .bottom-controls {
+      margin-top: 12px;
+      padding: 10px 14px 11px;
+    }
+    .master {
+      gap: 14px;
+    }
+    .pause-btn {
+      width: 40px;
+      height: 40px;
+    }
+    .status {
+      margin-top: 8px;
+      padding-top: 8px;
+    }
+    .credits {
+      margin-top: 10px;
+      font-size: 0.58rem;
+      line-height: 1.4;
+    }
+    .atmosphere-panel {
+      top: 14px;
+      left: 18px;
+    }
+  }
+
   @media (max-width: 720px) {
     body { padding: 82px 12px 26px; }
     .app-shell { padding: 16px 12px 20px; border-radius: 18px; }
