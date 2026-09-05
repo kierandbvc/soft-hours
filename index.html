@@ -22,11 +22,11 @@
     --green2:    #4a6c30;
     --terracotta:#b06840;
 
-    --rain-col:    #6a9fbf;
-    --thunder-col: #9b87c4;
-    --fire-col:    #c98050;
-    --noise-col:   #7ab09a;
-    --train-col:   #a0956e;
+    --rain-col:    #6f93a6;
+    --thunder-col: #8f739b;
+    --fire-col:    #b86d32;
+    --noise-col:   #889250;
+    --train-col:   #a87343;
     --breeze-col:  #7aabb5;
   }
 
@@ -309,25 +309,6 @@
     --accent: var(--gold);
   }
   .radio-card:hover { border-color: var(--gold) !important; }
-  .radio-btn {
-    border-color: var(--gold) !important;
-    background: color-mix(in srgb, var(--gold) 12%, transparent) !important;
-    color: var(--gold) !important;
-  }
-  .radio-btn svg {
-    width: 20px;
-    height: 20px;
-    display: block;
-    stroke: currentColor;
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    fill: none;
-  }
-  .radio-btn .radio-dial {
-    fill: currentColor;
-    stroke: none;
-  }
   .radio-desc {
     font-size: 0.65rem;
     letter-spacing: 0.12em;
@@ -448,11 +429,11 @@
     --night-blue:#0b1921;
     --moss:      #7f9b5e;
 
-    --rain-col:    #7fb5d2;
-    --thunder-col: #a98ac8;
-    --fire-col:    #e1833f;
-    --noise-col:   #9baa5c;
-    --train-col:   #b69b68;
+    --rain-col:    #6f93a6;
+    --thunder-col: #8f739b;
+    --fire-col:    #b86d32;
+    --noise-col:   #889250;
+    --train-col:   #a87343;
     --breeze-col:  #8bb7bd;
 
     --texture-walnut: url('assets/textures/wood-walnut.webp');
@@ -601,6 +582,9 @@
     padding: 17px 17px 18px;
     border-radius: 14px;
     isolation: isolate;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    align-content: stretch;
     background:
       radial-gradient(ellipse at 50% 0%, rgba(255,220,150,0.06), transparent 62%),
       linear-gradient(180deg, rgba(53,34,19,0.84), rgba(25,15,10,0.93)),
@@ -649,16 +633,17 @@
   }
 
   .card-header {
-    flex-direction: column;
-    justify-content: flex-start;
-    gap: 12px;
-    margin-bottom: 20px;
+    display: grid;
+    grid-template-rows: 25px 76px 36px;
+    justify-items: center;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 9px;
     position: relative;
     z-index: 1;
   }
 
   .card-title {
-    order: -1;
     width: 100%;
     text-align: center;
     color: var(--cream);
@@ -671,34 +656,90 @@
   .toggle-btn {
     position: relative;
     z-index: 2;
-    width: 50px;
-    height: 50px;
+    width: 36px;
+    height: 36px;
     border: 1px solid rgba(212,167,95,0.36);
     background:
-      radial-gradient(circle at 36% 28%, rgba(255,226,164,0.18), transparent 42%),
-      linear-gradient(180deg, #392413, #120b07);
+      radial-gradient(circle at 42% 34%, rgba(255,226,164,0.10), transparent 46%),
+      linear-gradient(180deg, rgba(50,31,17,0.92), rgba(16,10,7,0.98)),
+      var(--texture-panel);
+    background-size: auto, auto, cover;
+    background-position: center;
     color: var(--gold);
-    font-size: 1.42rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.18rem;
+    font-weight: 500;
+    overflow: hidden;
     box-shadow:
-      inset 0 1px 0 rgba(255,232,180,0.16),
-      inset 0 -7px 13px rgba(0,0,0,0.32),
+      inset 0 1px 0 rgba(255,232,180,0.10),
+      inset 0 -7px 13px rgba(0,0,0,0.34),
+      inset 0 0 0 2px rgba(0,0,0,0.22),
       0 7px 14px rgba(0,0,0,0.28);
   }
   .toggle-btn:hover {
-    border-color: rgba(244,221,176,0.45);
-    color: var(--cream);
+    border-color: rgba(244,221,176,0.42);
     transform: translateY(-1px);
   }
+  .toggle-btn:focus-visible {
+    outline: 2px solid rgba(244,221,176,0.70);
+    outline-offset: 3px;
+  }
   .card.active .toggle-btn {
-    border-color: color-mix(in srgb, var(--accent) 50%, var(--gold));
+    border-color: rgba(228,176,92,0.72);
     background:
-      radial-gradient(circle at 38% 30%, color-mix(in srgb, var(--accent) 30%, rgba(255,226,164,0.18)), transparent 45%),
-      linear-gradient(180deg, #463019, #17100b);
-    color: color-mix(in srgb, var(--accent) 72%, var(--cream));
+      radial-gradient(circle at 50% 43%, rgba(231,162,72,0.28), transparent 54%),
+      linear-gradient(180deg, rgba(65,40,20,0.92), rgba(21,13,8,0.98)),
+      var(--texture-panel);
     box-shadow:
       inset 0 1px 0 rgba(255,235,190,0.20),
       inset 0 -6px 12px rgba(0,0,0,0.30),
-      0 0 17px color-mix(in srgb, var(--accent) 33%, transparent);
+      inset 0 0 18px rgba(226,150,60,0.10),
+      0 0 16px rgba(226,150,60,0.24);
+  }
+  .toggle-btn .power-symbol {
+    display: block;
+    line-height: 1;
+    transform: translateY(-1px);
+    pointer-events: none;
+    text-shadow: 0 0 8px rgba(231,176,94,0.24);
+  }
+  .sound-illustration {
+    display: block;
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+    justify-self: center;
+    align-self: center;
+    flex-shrink: 0;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.35));
+    transition: filter 0.2s ease, opacity 0.2s ease;
+  }
+  .card.active .sound-illustration {
+    filter:
+      drop-shadow(0 2px 3px rgba(0,0,0,0.38))
+      drop-shadow(0 0 8px rgba(231,176,94,0.28));
+  }
+  .illustration-rain,
+  .illustration-thunder {
+    width: 78px;
+    height: 78px;
+  }
+  .illustration-fire {
+    width: 70px;
+    height: 70px;
+  }
+  .illustration-brown-noise {
+    width: 74px;
+    height: 74px;
+  }
+  .illustration-railroad {
+    width: 88px;
+    height: 88px;
+  }
+  .illustration-radio {
+    width: 76px;
+    height: 76px;
   }
 
   .loading-badge {
@@ -719,6 +760,7 @@
     align-items: center;
     gap: 12px;
     padding: 0 7px 0 1px;
+    align-self: end;
   }
   .vol-label {
     width: auto;
@@ -728,7 +770,7 @@
 
   input[type=range] {
     --fill: 0%;
-    --range-fill: rgba(182,154,112,0.58);
+    --range-fill: rgba(166,128,75,0.54);
     -webkit-appearance: none;
     appearance: none;
     width: 100%;
@@ -744,10 +786,12 @@
     height: 6px;
     border-radius: 999px;
     background:
-      linear-gradient(180deg, rgba(0,0,0,0.32), transparent),
-      linear-gradient(90deg, var(--range-fill) 0 var(--fill), #140c08 var(--fill) 100%);
-    border: 1px solid rgba(212,167,95,0.18);
-    box-shadow: inset 0 1px 4px rgba(0,0,0,0.46);
+      linear-gradient(180deg, rgba(0,0,0,0.48), transparent),
+      linear-gradient(90deg, var(--range-fill) 0 var(--fill), #100905 var(--fill) 100%);
+    border: 1px solid rgba(212,167,95,0.16);
+    box-shadow:
+      inset 0 1px 5px rgba(0,0,0,0.58),
+      0 1px 0 rgba(255,226,164,0.05);
   }
   input[type=range]::-webkit-slider-thumb {
     -webkit-appearance: none;
@@ -761,6 +805,7 @@
     box-shadow:
       0 2px 7px rgba(0,0,0,0.42),
       0 0 0 3px rgba(15,9,6,0.82);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
   }
   input[type=range]::-moz-range-thumb {
     width: 18px;
@@ -772,9 +817,11 @@
   input[type=range]::-moz-range-track {
     height: 6px;
     border-radius: 999px;
-    background: #140c08;
-    border: 1px solid rgba(212,167,95,0.18);
-    box-shadow: inset 0 1px 4px rgba(0,0,0,0.46);
+    background: #100905;
+    border: 1px solid rgba(212,167,95,0.16);
+    box-shadow:
+      inset 0 1px 5px rgba(0,0,0,0.58),
+      0 1px 0 rgba(255,226,164,0.05);
   }
   input[type=range]::-moz-range-progress {
     height: 6px;
@@ -782,7 +829,25 @@
     background: var(--range-fill);
   }
   .card.active input[type=range] {
-    --range-fill: color-mix(in srgb, var(--accent) 52%, var(--gold));
+    --range-fill: color-mix(in srgb, var(--accent) 62%, var(--gold));
+  }
+  .card.active input[type=range]::-webkit-slider-thumb {
+    border-color: rgba(255,226,164,0.50);
+    background:
+      radial-gradient(circle at 35% 30%, #ffe0a0, #c78639 50%, #6d431f 100%);
+    box-shadow:
+      0 2px 7px rgba(0,0,0,0.42),
+      0 0 0 3px rgba(15,9,6,0.82),
+      0 0 9px rgba(226,150,60,0.24);
+    transform: none;
+  }
+  .card.active input[type=range]::-moz-range-thumb {
+    border-color: rgba(255,226,164,0.50);
+    background: #c78639;
+    box-shadow:
+      0 2px 7px rgba(0,0,0,0.42),
+      0 0 0 3px rgba(15,9,6,0.82),
+      0 0 9px rgba(226,150,60,0.24);
   }
   .master input[type=range] {
     --range-fill: rgba(212,167,95,0.62);
@@ -797,16 +862,9 @@
     background-position: center;
   }
   .radio-card:hover { border-color: rgba(212,167,95,0.42) !important; }
-  .radio-btn {
-    width: 56px;
-    height: 56px;
-    background:
-      radial-gradient(circle at 38% 28%, rgba(255,226,164,0.20), transparent 42%),
-      linear-gradient(180deg, #3b2717, #140d08) !important;
-  }
-  .radio-btn svg {
-    width: 28px;
-    height: 28px;
+  .radio-card .card-header {
+    grid-template-rows: 25px 76px;
+    margin-bottom: 10px;
   }
   .radio-desc {
     position: relative;
@@ -993,26 +1051,47 @@
     }
     .card {
       min-height: 142px;
-      padding: 13px 15px 14px;
+      padding: 12px 15px 13px;
     }
     .card-header {
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 5px;
+      margin-bottom: 8px;
     }
     .card-title {
       font-size: 1.06rem;
     }
     .toggle-btn {
-      width: 44px;
-      height: 44px;
-      font-size: 1.22rem;
+      width: 30px;
+      height: 30px;
+      font-size: 0.98rem;
     }
-    .radio-btn {
-      width: 48px;
-      height: 48px;
+    .sound-illustration {
+      width: 68px;
+      height: 68px;
+    }
+    .illustration-rain,
+    .illustration-thunder {
+      width: 70px;
+      height: 70px;
+    }
+    .illustration-fire {
+      width: 62px;
+      height: 62px;
+    }
+    .illustration-brown-noise {
+      width: 66px;
+      height: 66px;
+    }
+    .illustration-railroad {
+      width: 78px;
+      height: 78px;
+    }
+    .illustration-radio {
+      width: 68px;
+      height: 68px;
     }
     .radio-desc {
-      margin-top: 8px;
+      margin-top: 6px;
     }
     .bottom-controls {
       margin-top: 12px;
@@ -1131,8 +1210,11 @@
 
   <div class="card" data-sound="rain">
     <div class="card-header">
-      <button class="toggle-btn" aria-label="Toggle rain">🌧</button>
       <span class="card-title">Rain</span>
+      <img class="sound-illustration illustration-rain" src="assets/icons/icon-rain.png" alt="" aria-hidden="true">
+      <button class="toggle-btn" aria-label="Toggle rain">
+        <span class="power-symbol" aria-hidden="true">⏻</span>
+      </button>
       <span class="loading-badge">loading…</span>
     </div>
     <div class="slider-wrap">
@@ -1143,8 +1225,11 @@
 
   <div class="card" data-sound="thunder">
     <div class="card-header">
-      <button class="toggle-btn" aria-label="Toggle thunder and rain">⛈</button>
       <span class="card-title">Thunderstorm</span>
+      <img class="sound-illustration illustration-thunder" src="assets/icons/icon-thunder.png" alt="" aria-hidden="true">
+      <button class="toggle-btn" aria-label="Toggle thunder and rain">
+        <span class="power-symbol" aria-hidden="true">⏻</span>
+      </button>
       <span class="loading-badge">loading…</span>
     </div>
     <div class="slider-wrap">
@@ -1155,8 +1240,11 @@
 
   <div class="card" data-sound="fire">
     <div class="card-header">
-      <button class="toggle-btn" aria-label="Toggle fire">🔥</button>
       <span class="card-title">Crackling Fire</span>
+      <img class="sound-illustration illustration-fire" src="assets/icons/icon-fire.png" alt="" aria-hidden="true">
+      <button class="toggle-btn" aria-label="Toggle fire">
+        <span class="power-symbol" aria-hidden="true">⏻</span>
+      </button>
       <span class="loading-badge">loading…</span>
     </div>
     <div class="slider-wrap">
@@ -1167,8 +1255,11 @@
 
   <div class="card" data-sound="brown">
     <div class="card-header">
-      <button class="toggle-btn" aria-label="Toggle brown noise">〰</button>
       <span class="card-title">Brown Noise</span>
+      <img class="sound-illustration illustration-brown-noise" src="assets/icons/icon-brown-noise.png" alt="" aria-hidden="true">
+      <button class="toggle-btn" aria-label="Toggle brown noise">
+        <span class="power-symbol" aria-hidden="true">⏻</span>
+      </button>
       <span class="loading-badge">loading…</span>
     </div>
     <div class="slider-wrap">
@@ -1179,8 +1270,11 @@
 
   <div class="card" data-sound="train">
     <div class="card-header">
-      <button class="toggle-btn" aria-label="Toggle railroad">🚂</button>
       <span class="card-title">Railroad</span>
+      <img class="sound-illustration illustration-railroad" src="assets/icons/icon-railroad.png" alt="" aria-hidden="true">
+      <button class="toggle-btn" aria-label="Toggle railroad">
+        <span class="power-symbol" aria-hidden="true">⏻</span>
+      </button>
       <span class="loading-badge">loading…</span>
     </div>
     <div class="slider-wrap">
@@ -1191,16 +1285,8 @@
 
   <div class="card radio-card" id="radio-card">
     <div class="card-header">
-      <button class="toggle-btn radio-btn" id="radio-btn" aria-label="Open Radio stream">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M7 8.5 17.5 4" />
-          <rect x="4" y="8" width="16" height="11" rx="2" />
-          <path d="M7.5 12h5" />
-          <path d="M7.5 15h4" />
-          <circle class="radio-dial" cx="16" cy="14" r="1.8" />
-        </svg>
-      </button>
       <span class="card-title">Radio</span>
+      <img class="sound-illustration illustration-radio" src="assets/icons/icon-radio.png" alt="" aria-hidden="true">
     </div>
     <div class="radio-desc">opens live stream ↗</div>
   </div>
@@ -1711,10 +1797,13 @@ const CELEBRATION_LABELS = {
 function openRadioStream() {
   window.open('https://www.youtube.com/@LofiGirl/streams', '_blank');
 }
-document.getElementById('radio-btn').addEventListener('click', function(event) {
-  event.stopPropagation();
-  openRadioStream();
-});
+const radioBtn = document.getElementById('radio-btn');
+if (radioBtn) {
+  radioBtn.addEventListener('click', function(event) {
+    event.stopPropagation();
+    openRadioStream();
+  });
+}
 document.getElementById('radio-card').addEventListener('click', openRadioStream);
 
 function volumeStorageKey(sound) {
