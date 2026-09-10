@@ -299,102 +299,12 @@
     cursor: pointer;
     --accent: var(--gold);
   }
-  .radio-card:hover { border-color: var(--gold) !important; }
   .radio-desc {
     font-size: 0.65rem;
     letter-spacing: 0.12em;
     color: var(--mist);
     margin-top: 4px;
     text-align: right;
-  }
-
-  .atmosphere-panel {
-    position: absolute;
-    top: 16px;
-    left: 20px;
-    z-index: 90;
-    width: min(230px, calc(100vw - 88px));
-    background: color-mix(in srgb, var(--surface) 92%, transparent);
-    border: 1px solid var(--rim);
-    border-radius: 14px;
-    color: var(--soft);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
-    overflow: hidden;
-  }
-  .atmosphere-panel[open] {
-    background: color-mix(in srgb, var(--surface) 96%, transparent);
-    border-color: color-mix(in srgb, var(--gold) 45%, var(--rim));
-  }
-  .atmosphere-panel summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 10px 12px 9px;
-  }
-  .atmosphere-panel summary::-webkit-details-marker { display: none; }
-  .atmosphere-summary {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-  }
-  .atmosphere-icon {
-    width: 27px;
-    height: 27px;
-    border-radius: 50%;
-    border: 1px solid color-mix(in srgb, var(--gold) 65%, var(--rim));
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--gold);
-    font-size: 0.82rem;
-    flex-shrink: 0;
-    background: color-mix(in srgb, var(--gold) 10%, transparent);
-  }
-  .atmosphere-text {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-  }
-  .atmosphere-kicker {
-    font-size: 0.56rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--mist);
-  }
-  .atmosphere-current {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 0.98rem;
-    letter-spacing: 0.04em;
-    color: var(--cream);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .atmosphere-controls {
-    border-top: 1px solid color-mix(in srgb, var(--rim) 70%, transparent);
-    padding: 10px 12px 12px;
-    display: grid;
-    gap: 9px;
-  }
-  .atmosphere-field {
-    display: grid;
-    gap: 4px;
-  }
-  .atmosphere-field span {
-    font-size: 0.58rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--mist);
-  }
-  .atmosphere-field select {
-    width: 100%;
-    border: 1px solid var(--rim);
-    border-radius: 8px;
-    background: var(--surface2);
-    color: var(--soft);
-    font: inherit;
-    font-size: 0.78rem;
-    padding: 6px 8px;
   }
 
   /* ── Storybook cabin interface skin ─────────────────────────────────────── */
@@ -572,6 +482,7 @@
 
   .card {
     --card-control-filter: brightness(1) contrast(1);
+    top: 0;
     min-height: 170px;
     padding: 17px 17px 18px;
     border-radius: 14px;
@@ -589,12 +500,12 @@
     box-shadow:
       inset 0 1px 0 rgba(255,232,180,0.08),
       inset 0 -10px 20px rgba(0,0,0,0.20),
-      0 8px 20px rgba(0,0,0,0.18);
+      0 8px 20px rgba(0,0,0,0.18),
+      var(--card-hover-depth, 0 0 0 0 transparent);
     transition:
       border-color 210ms ease-out,
       background 210ms ease-out,
-      box-shadow 210ms ease-out,
-      transform 210ms ease-out;
+      box-shadow 210ms ease-out;
   }
   .card::before {
     border-radius: 14px;
@@ -614,8 +525,12 @@
   }
   .card:hover {
     --card-control-filter: brightness(1.04) contrast(1.02);
-    border-color: rgba(212,167,95,0.38);
-    transform: translateY(-1px);
+    --card-hover-depth: 0 7px 8px -5px rgba(12,7,3,0.38);
+    top: -1px;
+  }
+  .card:hover::after {
+    /* Warm only the interior; the gradient is transparent before the inset rim. */
+    background: radial-gradient(ellipse at center, rgba(212,167,95,0.045), transparent 65%);
   }
   .card.active {
     border-color: color-mix(in srgb, var(--accent) 50%, var(--gold));
@@ -629,7 +544,8 @@
       inset 0 1px 0 rgba(255,232,180,0.12),
       inset 0 -10px 22px rgba(0,0,0,0.22),
       0 0 24px color-mix(in srgb, var(--accent) 17%, transparent),
-      0 8px 22px rgba(0,0,0,0.22);
+      0 8px 22px rgba(0,0,0,0.22),
+      var(--card-hover-depth, 0 0 0 0 transparent);
   }
 
   .card-header {
@@ -674,7 +590,7 @@
       inset 0 1px 0 rgba(255,232,180,0.10),
       inset 0 -7px 13px rgba(0,0,0,0.34),
       inset 0 0 0 2px rgba(0,0,0,0.22),
-      0 7px 14px rgba(0,0,0,0.28);
+      0 1px 1px rgba(0,0,0,0.18);
     filter: var(--card-control-filter, brightness(1) contrast(1));
     transition: filter 210ms ease-out;
   }
@@ -695,7 +611,7 @@
       inset 0 1px 0 rgba(255,235,190,0.20),
       inset 0 -6px 12px rgba(0,0,0,0.30),
       inset 0 0 18px rgba(226,150,60,0.10),
-      0 0 16px rgba(226,150,60,0.24);
+      0 1px 1px rgba(0,0,0,0.18);
   }
   .toggle-btn .power-symbol {
     display: block;
@@ -770,8 +686,8 @@
     padding: 0 7px;
     height: 44px;
     align-self: end;
-    filter: var(--card-control-filter, brightness(1) contrast(1));
-    transition: filter 210ms ease-out;
+    /* Card hover supplies the response; slider hardware stays at rest. */
+    filter: none;
   }
   .slider-wrap::before,
   .slider-wrap::after {
@@ -878,6 +794,11 @@
     border-radius: 999px;
     background: transparent;
   }
+  /* Reduce only the painted track, preserving range geometry and channel fill. */
+  .card .slider-wrap::before { transform: translateY(-50%) scaleY(0.8); }
+  .card input[type=range]::-webkit-slider-thumb { box-shadow: none; }
+  .card input[type=range]::-moz-range-thumb { box-shadow: none; }
+
   .master-slider-wrap {
     flex: 1;
     --slider-track-height: 44px;
@@ -899,7 +820,6 @@
     background-size: auto, auto, cover;
     background-position: center;
   }
-  .radio-card:hover { border-color: rgba(212,167,95,0.42) !important; }
   .radio-card .card-header {
     grid-template-rows: 25px 76px;
     margin-bottom: 10px;
@@ -1010,38 +930,84 @@
     top: 22px;
     left: 24px;
     z-index: 20;
-    width: min(250px, calc(100vw - 92px));
-    border-radius: 15px;
-    background:
-      linear-gradient(180deg, rgba(54,34,20,0.88), rgba(19,12,8,0.94)),
-      var(--texture-panel);
+  }
+  .atmosphere-trigger {
+    display: block;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    transition: filter 180ms ease;
+  }
+  /* The untouched source has transparent padding: the medallion reads as 39px. */
+  .atmosphere-trigger img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .atmosphere-trigger:hover { filter: brightness(1.08); }
+  .atmosphere-trigger:focus-visible,
+  .atmosphere-field select:focus-visible {
+    outline: 2px solid rgba(244,221,176,0.8);
+    outline-offset: 2px;
+  }
+  .atmosphere-controls {
+    position: absolute;
+    top: 55px;
+    left: 0;
+    width: min(212px, calc(100vw - 72px));
+    padding: 14px;
+    border: 1px solid rgba(212,167,95,0.4);
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(42,26,15,0.84), rgba(15,9,6,0.92)), var(--texture-panel);
     background-size: auto, cover;
-    background-position: center;
-    border: 1px solid rgba(212,167,95,0.27);
-    box-shadow:
-      inset 0 1px 0 rgba(255,232,180,0.10),
-      0 9px 22px rgba(0,0,0,0.30);
-  }
-  .atmosphere-panel[open] {
-    background:
-      linear-gradient(180deg, rgba(65,41,23,0.90), rgba(23,14,9,0.96)),
-      var(--texture-panel);
-    background-size: auto, cover;
-    background-position: center;
-    border-color: rgba(212,167,95,0.40);
-  }
-  .atmosphere-icon {
-    border-color: rgba(212,167,95,0.42);
-    background: rgba(212,167,95,0.10);
-  }
-  .atmosphere-current {
     color: var(--cream);
+    box-shadow: inset 0 1px 0 rgba(255,232,180,0.1), 0 4px 9px rgba(0,0,0,0.25);
   }
-  .atmosphere-field select {
-    border-color: rgba(212,167,95,0.22);
-    background: #21140c;
-    color: var(--soft);
+  .atmosphere-controls::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 19px;
+    width: 8px;
+    height: 8px;
+    transform: rotate(45deg);
+    background: linear-gradient(rgba(42,26,15,0.84), rgba(42,26,15,0.84)), var(--texture-panel);
+    background-size: auto, 212px auto;
+    border-top: 1px solid rgba(212,167,95,0.4);
+    border-left: 1px solid rgba(212,167,95,0.4);
   }
+  .atmosphere-kicker { margin: 0 0 10px; font-size: 0.6rem; letter-spacing: 0.18em; color: var(--gold); }
+  .atmosphere-seasons { margin: 0; padding: 0; border: 0; }
+  .atmosphere-seasons legend,
+  .atmosphere-field span { font-size: 0.6rem; letter-spacing: 0.12em; color: var(--mist); }
+  .atmosphere-choice { position: relative; display: block; cursor: pointer; }
+  .atmosphere-mark {
+    position: relative;
+    display: inline-block;
+    width: 22px;
+    height: 16px;
+    margin-right: 6px;
+    vertical-align: -3px;
+    overflow: visible;
+  }
+  .atmosphere-mark img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+  }
+  .atmosphere-mark-auto img { width: 32px; height: 32px; }
+  .atmosphere-mark-winter img { width: 25px; height: 25px; }
+  .atmosphere-choice input { position: absolute; opacity: 0; }
+  .atmosphere-choice span { display: block; padding: 6px 8px; border-radius: 4px; color: var(--soft); font-size: 0.83rem; }
+  .atmosphere-choice input:checked + span { background: rgba(212,167,95,0.09); box-shadow: inset 0 1px 3px rgba(0,0,0,0.2); color: var(--cream); }
+  .atmosphere-choice input:focus-visible + span { outline: 1px solid var(--gold); outline-offset: -1px; }
+  .atmosphere-choice:hover span { color: var(--cream); }
+  .atmosphere-field { display: grid; gap: 5px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(212,167,95,0.18); }
+  .atmosphere-field select { width: 100%; border: 1px solid rgba(212,167,95,0.22); border-radius: 4px; background: #21140c; color: var(--soft); font: inherit; font-size: 0.78rem; padding: 5px; }
 
   @media (min-width: 721px) and (min-height: 821px) and (max-height: 950px) {
     body {
@@ -1183,7 +1149,6 @@
     .atmosphere-panel {
       top: 14px;
       left: 12px;
-      width: min(236px, calc(100vw - 72px));
     }
     .master {
       gap: 12px;
@@ -1212,27 +1177,20 @@
   <span class="tagline">ambient sound mixer</span>
 </header>
 
-<details class="atmosphere-panel" id="atmosphere-panel">
-  <summary aria-label="Atmosphere controls">
-    <span class="atmosphere-summary">
-      <span class="atmosphere-icon" aria-hidden="true">✦</span>
-      <span class="atmosphere-text">
-        <span class="atmosphere-kicker">Atmosphere</span>
-        <span class="atmosphere-current" id="atmosphere-current">Auto</span>
-      </span>
-    </span>
-  </summary>
-  <div class="atmosphere-controls">
-    <label class="atmosphere-field">
-      <span>Season</span>
-      <select id="season-override" aria-label="Season">
-        <option value="auto">Auto</option>
-        <option value="spring">Spring</option>
-        <option value="summer">Summer</option>
-        <option value="autumn">Autumn</option>
-        <option value="winter">Winter</option>
-      </select>
-    </label>
+<div class="atmosphere-panel" id="atmosphere-panel">
+  <button class="atmosphere-trigger" id="atmosphere-trigger" type="button" aria-label="Atmosphere" aria-expanded="false" aria-controls="atmosphere-controls">
+    <img src="assets/textures/atmosphere-button.png" alt="" width="1265" height="1243">
+  </button>
+  <div class="atmosphere-controls" id="atmosphere-controls" hidden>
+    <p class="atmosphere-kicker">ATMOSPHERE</p>
+    <fieldset class="atmosphere-seasons" id="season-override">
+      <legend>Season</legend>
+      <label class="atmosphere-choice"><input type="radio" name="season" value="auto"><span><i class="atmosphere-mark atmosphere-mark-auto" aria-hidden="true"><img src="assets/textures/atmosphere-auto.png" alt=""></i>Auto</span></label>
+      <label class="atmosphere-choice"><input type="radio" name="season" value="spring"><span><i class="atmosphere-mark atmosphere-mark-spring" aria-hidden="true"><img src="assets/textures/atmosphere-spring.png" alt=""></i>Spring</span></label>
+      <label class="atmosphere-choice"><input type="radio" name="season" value="summer"><span><i class="atmosphere-mark atmosphere-mark-summer" aria-hidden="true"><img src="assets/textures/atmosphere-summer.png" alt=""></i>Summer</span></label>
+      <label class="atmosphere-choice"><input type="radio" name="season" value="autumn"><span><i class="atmosphere-mark atmosphere-mark-autumn" aria-hidden="true"><img src="assets/textures/atmosphere-autumn.png" alt=""></i>Autumn</span></label>
+      <label class="atmosphere-choice"><input type="radio" name="season" value="winter"><span><i class="atmosphere-mark atmosphere-mark-winter" aria-hidden="true"><img src="assets/textures/atmosphere-winter.png" alt=""></i>Winter</span></label>
+    </fieldset>
     <label class="atmosphere-field">
       <span>Decorations</span>
       <select id="decor-override" aria-label="Decorations">
@@ -1241,7 +1199,7 @@
       </select>
     </label>
   </div>
-</details>
+</div>
 
 <div class="scene">
   <canvas id="scene-canvas"></canvas>
@@ -1913,26 +1871,17 @@ function currentAtmosphere(now) {
 function updateAtmospherePanel() {
   const seasonSelect = document.getElementById('season-override');
   const decorSelect = document.getElementById('decor-override');
-  const currentEl = document.getElementById('atmosphere-current');
-  if (seasonSelect) seasonSelect.value = seasonChoice;
+  if (seasonSelect) seasonSelect.querySelectorAll('input').forEach(input => {
+    input.checked = input.value === seasonChoice;
+  });
   if (decorSelect) decorSelect.value = decorChoice;
-  if (!currentEl) return;
-
-  const atmosphere = currentAtmosphere(new Date());
-  const labelParts = [SEASON_LABELS[atmosphere.season]];
-  if (decorChoice !== 'none' && atmosphere.sabbat) {
-    labelParts.push(CELEBRATION_LABELS[atmosphere.sabbat]);
-  } else if (decorChoice === 'none') {
-    labelParts.push('No decorations');
-  }
-  currentEl.textContent = labelParts.join(' · ');
 }
 
 const seasonSelect = document.getElementById('season-override');
 const decorSelect = document.getElementById('decor-override');
 if (seasonSelect) {
-  seasonSelect.addEventListener('change', function() {
-    seasonChoice = seasonSelect.value;
+  seasonSelect.addEventListener('change', function(event) {
+    seasonChoice = event.target.value;
     try { localStorage.setItem(ATMOSPHERE_STORAGE.season, seasonChoice); } catch(e) {}
     updateAtmospherePanel();
   });
@@ -1945,6 +1894,32 @@ if (decorSelect) {
   });
 }
 updateAtmospherePanel();
+
+const atmospherePanel = document.getElementById('atmosphere-panel');
+const atmosphereTrigger = document.getElementById('atmosphere-trigger');
+const atmosphereControls = document.getElementById('atmosphere-controls');
+function setAtmosphereOpen(open, restoreFocus = false) {
+  atmosphereControls.hidden = !open;
+  atmosphereTrigger.setAttribute('aria-expanded', String(open));
+  if (restoreFocus) atmosphereTrigger.focus();
+}
+atmosphereTrigger.addEventListener('click', () => {
+  setAtmosphereOpen(atmosphereControls.hidden);
+});
+document.addEventListener('click', event => {
+  if (!atmosphereControls.hidden && !atmospherePanel.contains(event.target)) {
+    setAtmosphereOpen(false, atmosphereControls.contains(document.activeElement));
+  }
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !atmosphereControls.hidden) {
+    event.preventDefault();
+    setAtmosphereOpen(false, true);
+  }
+});
+atmospherePanel.addEventListener('focusout', event => {
+  if (event.relatedTarget && !atmospherePanel.contains(event.relatedTarget)) setAtmosphereOpen(false);
+});
 
 cards.forEach(card => {
   const sound = card.dataset.sound;
