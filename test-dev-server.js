@@ -17,6 +17,7 @@ function request(url,headers={},method='GET'){
 (async()=>{
   let r=await request('/');assert.equal(r.status,200);assert(r.data.toString('utf8').includes('<title>Soft Hours</title>'));
   r=await request('/assets/reverie/clay-card.png');assert.equal(r.status,200);assert.equal(r.headers['Content-Type'],'image/png');assert.equal(r.data.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+  r=await request('/assets/reverie/quiet-winter.png');assert.equal(r.status,200);assert.equal(r.headers['Content-Type'],'image/png');assert.equal(r.data.readUInt32BE(16),1672);assert.equal(r.data.readUInt32BE(20),941);
   const file='595717__lynks__soft-rain-loop.mp3';
   r=await request('/'+file,{range:'bytes=0-999'});assert.equal(r.status,206);assert.equal(r.data.length,1000);assert.equal(r.headers['Content-Type'],'audio/mpeg');assert(r.data.equals(fs.readFileSync(path.join(__dirname,file)).subarray(0,1000)));
   r=await request('/'+file,{},'HEAD');assert.equal(r.status,200);assert.equal(r.data.length,0);assert.equal(r.headers['Content-Length'],fs.statSync(path.join(__dirname,file)).size);

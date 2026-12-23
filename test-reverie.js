@@ -14,7 +14,7 @@ const sounds=[['rain','80'],['fire','100'],['brown','8'],['thunder','95'],['trai
  card.dataset.sound=sound;card.querySelector=s=>s==='.card-hit'?btn:slider;
  return {card,btn,slider,holder,sound};
 });
-for(const id of ['status','master-vol','pause-all-btn','transport-icon','atmosphere-panel','atmosphere-trigger','atmosphere-controls','season-override','decor-override','season-label','season-branch','season-sprig','bottom-branch'])ids[id]=el();
+for(const id of ['status','master-vol','pause-all-btn','transport-icon','atmosphere-panel','atmosphere-trigger','atmosphere-controls','season-override','decor-override','season-label'])ids[id]=el();
 ids['master-vol'].value='80';ids['master-vol'].parentElement=el();ids['atmosphere-controls'].hidden=true;
 ids['season-override'].querySelectorAll=()=>['auto','spring','summer','autumn','winter'].map(v=>Object.assign(el(),{value:v}));
 const doc=el();doc.body=el();doc.body.appendChild=()=>{};doc.querySelectorAll=s=>{assert.equal(s,'.card[data-sound]');return sounds.map(x=>x.card)};doc.getElementById=id=>ids[id];
@@ -44,12 +44,31 @@ brown.btn.dispatch('click');assert(brown.card.classList.contains('active'));cons
 brown.slider.value='20';brown.slider.dispatch('input');assert(Math.abs(brownGain.gain.value-.2*.175)<1e-8);
 button.dispatch('click');assert(directAudio[0].paused);assert(rain.card.classList.contains('active'));assert(brown.card.classList.contains('active'));assert.equal(gains[0].gain.value,0);assert(ids.status.textContent.startsWith('Paused'));
 button.dispatch('click');assert(!directAudio[0].paused);assert.equal(gains[0].gain.value,.4);assert.equal(rain.slider.value,'50');
-assert.equal(doc.body.dataset.weather,'rain');ids['season-override'].dispatch('change',{target:{value:'autumn'}});assert.equal(doc.body.dataset.season,'autumn');assert.equal(ids['season-label'].textContent,'Autumn');assert.equal(ids['season-branch'].getAttribute('src'),'assets/reverie/autumn.png');assert.equal(ids['season-sprig'].getAttribute('src'),'assets/reverie/autumn.png');assert.equal(ids['bottom-branch'].getAttribute('src'),'assets/reverie/autumn.png');
-ids['decor-override'].value='none';ids['decor-override'].dispatch('change');assert.equal(doc.body.dataset.decor,'none');assert(rain.card.classList.contains('active'));
+assert.equal(doc.body.dataset.weather,'rain');
+for(const [season,label] of [['winter','Winter'],['spring','Spring'],['summer','Summer'],['autumn','Autumn']]){
+ ids['season-override'].dispatch('change',{target:{value:season}});
+ assert.equal(doc.body.dataset.season,season);assert.equal(ids['season-label'].textContent,label);
+ assert.equal(store.get('softHoursAtmosphereSeason'),season);
+}
+assert.equal(vm.runInContext('automaticAtmosphere(new Date(2026,11,22)).season',context),'winter');
+assert.equal(vm.runInContext('automaticAtmosphere(new Date(2026,6,22)).season',context),'summer');
+ids['decor-override'].value='none';ids['decor-override'].dispatch('change');assert.equal(doc.body.dataset.decor,'none');assert.equal(store.get('softHoursAtmosphereDecor'),'none');assert.equal(doc.body.dataset.weather,'rain');assert(rain.card.classList.contains('active'));
+ids['decor-override'].value='auto';ids['decor-override'].dispatch('change');assert.equal(doc.body.dataset.decor,'auto');
 rain.btn.dispatch('click');assert(!rain.card.classList.contains('active'));assert(directAudio[0].paused);brown.btn.dispatch('click');assert(button.disabled);
 assert.equal(ids.status.textContent,'No sounds playing');assert.equal(doc.body.dataset.weather,'clear');
+for(const [sound,recording] of [['fire','729396__heckfricker__campfire-02.mp3'],['train','737954__qubodup__train-driving-by-loop.mp3'],['thunder','21043__acclivity__stormloop22jul06.mp3']]){
+ const s=sounds.find(v=>v.sound===sound);s.btn.dispatch('click');assert(s.card.classList.contains('active'));assert(directAudio.at(-1).src.endsWith(recording));
+ s.slider.value='36';s.slider.dispatch('input');assert.equal(store.get('softHoursVolume:'+sound),'36');const expected=.36*.4*({fire:6,train:.5,thunder:1}[sound]);assert(Math.abs(directAudio.at(-1).volume-expected)<1e-8);
+ if(sound==='thunder')assert.equal(doc.body.dataset.weather,'thunder');
+ s.btn.dispatch('click');assert(!s.card.classList.contains('active'));assert(directAudio.at(-1).paused);
+}
+assert(button.disabled);assert.equal(doc.body.dataset.weather,'clear');assert.equal(store.get('softHoursVolume:master'),'40');
 const html=fs.readFileSync(path.join(stage,'index.html'),'utf8');
+const css=fs.readFileSync(path.join(stage,'reverie.css'),'utf8');
 assert(html.includes('https://www.youtube.com/@LofiGirl/streams'));
-for(const f of ['rain','fire','brown','thunder','train','radio','clay-card','knob','master','moon','moth','snail','spring','summer','autumn','winter'])assert(fs.existsSync(path.join(stage,'assets/reverie',f+'.png')),f+' missing');
+assert(html.indexOf('class="world"')<html.indexOf('class="app"'));assert(!html.includes('class="season-branch"'));assert.equal((html.match(/<i style="--x:/g)||[]).length,48);
+assert(css.includes('body[data-season=winter][data-decor=auto] .world-landscape'));assert(css.includes('assets/reverie/quiet-winter.png'));assert(css.includes('prefers-reduced-motion:reduce'));
+const plate=fs.readFileSync(path.join(stage,'assets/reverie/quiet-winter.png'));assert.equal(plate.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(plate.readUInt32BE(16),1672);assert.equal(plate.readUInt32BE(20),941);
+for(const f of ['rain','fire','brown','thunder','train','radio','clay-card','knob','master','moon','moth','snail','quiet-winter','spring','summer','autumn','winter'])assert(fs.existsSync(path.join(stage,'assets/reverie',f+'.png')),f+' missing');
 for(const f of ['595717__lynks__soft-rain-loop.mp3','729396__heckfricker__campfire-02.mp3','737954__qubodup__train-driving-by-loop.mp3','21043__acclivity__stormloop22jul06.mp3'])assert(fs.statSync(path.join(stage,f)).size>0,f+' missing');
 console.log('PASS: original recording selection and volume math, Brown Noise synthesis control, mixer toggle, independent slider, master pause and resume, saved volumes, seasonal switching, decoration visibility, weather state, radio link, asset references.');
