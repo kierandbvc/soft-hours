@@ -78,6 +78,12 @@ function refreshUI(){
  statusEl.textContent=!names.length?'No sounds playing':isPaused?'Paused · '+names.join(' · '):masterVol===0?'Muted · '+names.join(' · '):names.join(' · ');
  const audible=sound=>active.some(c=>c.dataset.sound===sound&&Number(c.querySelector('input').value)>0)&&!isPaused&&masterVol>0;
  document.body.dataset.weather=audible('thunder')?'thunder':audible('rain')?'rain':'clear';
+ // The miniature campfire follows the existing Fire channel, not a second mixer.
+ const fireCard=active.find(c=>c.dataset.sound==='fire');
+ const fireAudible=audible('fire');
+ document.body.dataset.campfire=fireAudible?'lit':fireCard?'resting':'off';
+ const energy=fireAudible?Math.sqrt((Number(fireCard.querySelector('input').value)/100)*masterVol):0;
+ document.body.style.setProperty('--campfire-energy',String(.55+.45*energy));
 }
 restoreStoredVolume('master',masterSlider);
 masterVol=Number(masterSlider.value)/100;syncSliderFill(masterSlider);

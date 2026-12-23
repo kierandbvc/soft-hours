@@ -7,10 +7,21 @@
   <title>Soft Hours</title>
   <link rel="stylesheet" href="reverie.css">
 </head>
-<body data-season="winter" data-decor="auto">
+<body data-season="winter" data-decor="auto" data-campfire="off">
   <!-- Landscape, weather and critters are separate from the interactive mixer. -->
   <div class="world" aria-hidden="true">
-    <div class="world-landscape"></div>
+    <!-- The approved ground artwork permanently includes the unlit campfire and stump seats. -->
+    <div class="world-landscape">
+      <div class="world-campfire">
+        <div class="campfire-glow"></div>
+        <div class="campfire-coals"></div>
+        <div class="campfire-flame-light">
+          <img class="campfire-flame" src="assets/reverie/campfire-flame.png" alt="" draggable="false">
+        </div>
+        <div class="campfire-embers"><i></i><i></i><i></i><i></i><i></i></div>
+        <img class="world-snail" src="assets/reverie/snail.png" alt="" draggable="false">
+      </div>
+    </div>
     <div class="weather" id="weather">
       <i style="--x:1.5%;--y:76%;--size:2.9px;--fall:20.5s;--delay:-3.8s;--drift:6px;--rain-time:3.1s;--rain-delay:-2.7s;--flake-opacity:0.46"></i>
       <i style="--x:3.1%;--y:60%;--size:3.0px;--fall:30.2s;--delay:-9.9s;--drift:-2px;--rain-time:2.6s;--rain-delay:-2.3s;--flake-opacity:0.36"></i>
@@ -63,7 +74,6 @@
     </div>
     <img class="world-moon" src="assets/reverie/moon.png" alt="" draggable="false">
     <img class="world-moth" src="assets/reverie/moth.png" alt="" draggable="false">
-    <img class="world-snail" src="assets/reverie/snail.png" alt="" draggable="false">
   </div>
   <main class="app" aria-label="Soft Hours ambient sound mixer">
     <header class="top">

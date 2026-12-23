@@ -27,11 +27,18 @@ may have separate settings.
 WHAT CHANGED
 - The authoritative visual reference is the approved "Soft Hours: Quiet
   Winter Mixer.png" concept. The clean 1672 x 941 landscape plate at
-  assets/reverie/quiet-winter.png was edited directly from that concept to
-  remove UI, particle and creature elements. It is not a flattened mockup.
+  assets/reverie/quiet-winter-clearing.png is the approved winter landscape
+  with built-in stumps, logs, and stone ring. The previous master is retained
+  as quiet-winter.png. It is not a flattened mockup.
 - The actual mixer controls remain interactive HTML and CSS over the scene.
   Side trees, dusty plum sky, snowy ground and grasses are on the landscape
   layer; full-height snow/rain, moon, moth and snail are separate layers.
+- The permanent winter campfire clearing is embedded in the lower-right
+  snowbank with three stump seats, unlit logs and a stone ring. Only the
+  snail, flame, glow and sparks are separate layers, positioned relative to
+  the artwork so they remain aligned when the scene scales. Click Fire to
+  light it; volume affects the glow, and master pause or muting leaves dim,
+  still coals. The original Fire recording and the rest of the mixer remain.
 - Responsive clay cards, deeply muted antique ochre Radio, amber sound
   indicators and recessed sliders. Desktop proportions reserve space for
   the scenery on each side and beneath the master controls.

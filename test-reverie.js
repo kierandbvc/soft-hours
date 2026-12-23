@@ -34,7 +34,7 @@ const context=vm.createContext({document:doc,window:{AudioContext:Ctx},Audio:Aud
 vm.runInContext(fs.readFileSync(path.join(stage,'audio-engine.js'),'utf8'),context,{filename:'audio-engine.js'});
 vm.runInContext(fs.readFileSync(path.join(stage,'reverie.js'),'utf8'),context,{filename:'reverie.js'});
 const rain=sounds[0],brown=sounds[2],button=ids['pause-all-btn'],master=ids['master-vol'];
-assert(button.disabled);assert.equal(ids.status.textContent,'No sounds playing');
+assert(button.disabled);assert.equal(ids.status.textContent,'No sounds playing');assert.equal(doc.body.dataset.campfire,'off');
 rain.btn.dispatch('click');
 assert(rain.card.classList.contains('active'));assert.equal(rain.btn.getAttribute('aria-pressed'),'true');assert(!button.disabled);
 assert(directAudio[0].src.endsWith('595717__lynks__soft-rain-loop.mp3'));assert.equal(directAudio[0].paused,false);assert(Math.abs(directAudio[0].volume-.64)<1e-8);
@@ -59,16 +59,29 @@ assert.equal(ids.status.textContent,'No sounds playing');assert.equal(doc.body.d
 for(const [sound,recording] of [['fire','729396__heckfricker__campfire-02.mp3'],['train','737954__qubodup__train-driving-by-loop.mp3'],['thunder','21043__acclivity__stormloop22jul06.mp3']]){
  const s=sounds.find(v=>v.sound===sound);s.btn.dispatch('click');assert(s.card.classList.contains('active'));assert(directAudio.at(-1).src.endsWith(recording));
  s.slider.value='36';s.slider.dispatch('input');assert.equal(store.get('softHoursVolume:'+sound),'36');const expected=.36*.4*({fire:6,train:.5,thunder:1}[sound]);assert(Math.abs(directAudio.at(-1).volume-expected)<1e-8);
+ if(sound==='fire'){
+  assert.equal(doc.body.dataset.campfire,'lit');const glow=Number(doc.body.style.getPropertyValue?doc.body.style.getPropertyValue('--campfire-energy'):doc.body.style.props['--campfire-energy']);assert(glow>.55&&glow<1);
+  s.slider.value='0';s.slider.dispatch('input');assert.equal(doc.body.dataset.campfire,'resting');assert.equal(directAudio.at(-1).volume,0);
+  s.slider.value='36';s.slider.dispatch('input');assert.equal(doc.body.dataset.campfire,'lit');
+  master.value='0';master.dispatch('input');assert.equal(doc.body.dataset.campfire,'resting');assert.equal(directAudio.at(-1).volume,0);
+  master.value='40';master.dispatch('input');assert.equal(doc.body.dataset.campfire,'lit');
+  button.dispatch('click');assert.equal(doc.body.dataset.campfire,'resting');assert(directAudio.at(-1).paused);
+  button.dispatch('click');assert.equal(doc.body.dataset.campfire,'lit');assert(!directAudio.at(-1).paused);
+  ids['decor-override'].value='none';ids['decor-override'].dispatch('change');assert.equal(doc.body.dataset.campfire,'lit');assert(s.card.classList.contains('active'));
+  ids['decor-override'].value='auto';ids['decor-override'].dispatch('change');
+ }else assert.equal(doc.body.dataset.campfire,'off');
  if(sound==='thunder')assert.equal(doc.body.dataset.weather,'thunder');
  s.btn.dispatch('click');assert(!s.card.classList.contains('active'));assert(directAudio.at(-1).paused);
+ assert.equal(doc.body.dataset.campfire,'off');
 }
 assert(button.disabled);assert.equal(doc.body.dataset.weather,'clear');assert.equal(store.get('softHoursVolume:master'),'40');
 const html=fs.readFileSync(path.join(stage,'index.html'),'utf8');
 const css=fs.readFileSync(path.join(stage,'reverie.css'),'utf8');
 assert(html.includes('https://www.youtube.com/@LofiGirl/streams'));
 assert(html.indexOf('class="world"')<html.indexOf('class="app"'));assert(!html.includes('class="season-branch"'));assert.equal((html.match(/<i style="--x:/g)||[]).length,48);
-assert(css.includes('body[data-season=winter][data-decor=auto] .world-landscape'));assert(css.includes('assets/reverie/quiet-winter.png'));assert(css.includes('prefers-reduced-motion:reduce'));
-const plate=fs.readFileSync(path.join(stage,'assets/reverie/quiet-winter.png'));assert.equal(plate.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(plate.readUInt32BE(16),1672);assert.equal(plate.readUInt32BE(20),941);
-for(const f of ['rain','fire','brown','thunder','train','radio','clay-card','knob','master','moon','moth','snail','quiet-winter','spring','summer','autumn','winter'])assert(fs.existsSync(path.join(stage,'assets/reverie',f+'.png')),f+' missing');
+assert(css.includes('body[data-season=winter][data-decor=auto] .world-landscape'));assert(css.includes('assets/reverie/quiet-winter-clearing.png'));assert(css.includes('prefers-reduced-motion:reduce'));
+assert(/class="world-landscape">\s*<div class="world-campfire">/.test(html));assert(!html.includes('class="campfire-clearing"'));assert(html.includes('class="campfire-flame"'));assert(css.includes('body[data-campfire=lit] .campfire-flame'));assert(css.includes('body[data-campfire=resting] .campfire-coals'));
+const plate=fs.readFileSync(path.join(stage,'assets/reverie/quiet-winter-clearing.png'));assert.equal(plate.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(plate.readUInt32BE(16),1672);assert.equal(plate.readUInt32BE(20),941);
+for(const f of ['rain','fire','brown','thunder','train','radio','clay-card','knob','master','moon','moth','snail','quiet-winter','quiet-winter-clearing','campfire-flame','spring','summer','autumn','winter'])assert(fs.existsSync(path.join(stage,'assets/reverie',f+'.png')),f+' missing');
 for(const f of ['595717__lynks__soft-rain-loop.mp3','729396__heckfricker__campfire-02.mp3','737954__qubodup__train-driving-by-loop.mp3','21043__acclivity__stormloop22jul06.mp3'])assert(fs.statSync(path.join(stage,f)).size>0,f+' missing');
-console.log('PASS: original recording selection and volume math, Brown Noise synthesis control, mixer toggle, independent slider, master pause and resume, saved volumes, seasonal switching, decoration visibility, weather state, radio link, asset references.');
+console.log('PASS: original recording selection and volume math, Brown Noise synthesis control, mixer toggle, independent slider, master pause and resume, saved volumes, seasonal switching, decoration visibility, weather and campfire states, radio link, asset references.');
