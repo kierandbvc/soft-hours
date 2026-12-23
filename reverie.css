@@ -44,24 +44,21 @@ h1{font-size:61px;letter-spacing:-1.9px;font-weight:400;font-style:italic;line-h
 .decor-label{display:flex;flex-direction:column;gap:8px;color:#f3d6a5}
 .decor-label select{background:#382d32;color:#f5e4c7;border:1px solid #927965;border-radius:7px;padding:7px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 21px;position:relative}
-.card{--tone:#6e7955;--text:#f8e7c4;position:relative;display:grid;grid-template-columns:minmax(0,39%) minmax(0,1fr);align-items:center;gap:8px;min-width:0;height:192px;isolation:isolate;padding:24px 22px 27px 20px;color:var(--text);text-decoration:none;filter:drop-shadow(0 6px 5px #1b111795);transition:transform .22s,filter .22s}
-.card::before,.card::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background-repeat:no-repeat;background-position:center;background-size:100% 100%}
-.card::before{background-color:var(--tone);mask-image:var(--clay);mask-size:100% 100%;mask-repeat:no-repeat;mask-position:center}
-.card::after{background-image:var(--clay);filter:grayscale(1);opacity:.72;mix-blend-mode:luminosity}
-.card.fire{--tone:#ab5338}
-.card.fire::after{filter:none;opacity:.9;mix-blend-mode:normal}
-.card.rain{--tone:#65795d}
-.card.brown{--tone:#9a8072}
-.card.thunder{--tone:#526557}
-.card.train{--tone:#99887c}
-.card.radio{--tone:#bc8b43}
+.card{--clay-tint:saturate(1);--clay-light:1;--text:#f8e7c4;position:relative;display:grid;grid-template-columns:minmax(0,39%) minmax(0,1fr);align-items:center;gap:8px;min-width:0;height:192px;isolation:isolate;padding:24px 22px 27px 20px;color:var(--text);text-decoration:none;filter:drop-shadow(0 6px 5px #1b111795);transition:transform .22s,filter .22s}
+/* Tint the original clay image directly so its highlights, recesses, texture
+   and transparent handmade silhouette survive without blend-mode conflicts. */
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:var(--clay) center/100% 100% no-repeat;filter:var(--clay-tint) brightness(var(--clay-light));transition:filter .22s}
+.card.rain{--clay-tint:grayscale(1) sepia(1) hue-rotate(58deg) saturate(.88) brightness(1.27)}
+.card.fire{--clay-tint:saturate(1)}
+.card.brown{--clay-tint:grayscale(1) sepia(1) hue-rotate(323deg) saturate(.98) brightness(1.39)}
+.card.thunder{--clay-tint:grayscale(1) sepia(1) hue-rotate(83deg) saturate(.68) brightness(1.06)}
+.card.train{--clay-tint:grayscale(1) sepia(1) saturate(.63) brightness(1.60)}
+.card.radio{--clay-tint:grayscale(1) sepia(1) hue-rotate(356deg) saturate(2.42) brightness(1.60)}
 .radio{cursor:pointer}
 .card:hover{transform:translateY(-2px);filter:drop-shadow(0 8px 6px #170d10c0)}
 .card:active{transform:translateY(1px);filter:drop-shadow(0 3px 3px #160d10a0)}
-.card.active::after{opacity:.63;filter:grayscale(1) brightness(1.11)}
-.card.fire.active::after{filter:brightness(1.08);mix-blend-mode:normal;opacity:.92}
-.card.art-paused::after{filter:grayscale(1) brightness(.9);opacity:.73}
-.card.fire.art-paused::after{filter:brightness(.92)}
+.card.active{--clay-light:1.10}
+.card.art-paused{--clay-light:.92}
 .card-hit{border:0;background:transparent;position:absolute;inset:0;border-radius:25px;padding:0;z-index:2;cursor:pointer}
 .card-art{pointer-events:none;position:relative;height:140px;min-width:0;min-height:0;isolation:isolate}
 /* Absolute positioning keeps the image's intrinsic dimensions out of grid sizing.
