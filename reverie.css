@@ -204,7 +204,7 @@ body[data-weather=rain] .weather i,body[data-weather=thunder] .weather i{width:1
   .card.fire.active:not(.art-paused):not(.art-muted) .flame-light{animation:clay-flame 2.3s steps(8,end) infinite alternate}
   .card.fire.active:not(.art-paused):not(.art-muted) .fire-ember{animation:clay-ember 3.6s steps(14,end) infinite}
   .ember-two{animation-delay:-1.7s!important}
-  .card.train.active:not(.art-paused):not(.art-muted) .rail-sun{animation:clay-sun-bob 5.6s ease-in-out infinite}
+  .card.train.active:not(.art-paused):not(.art-muted) .rail-sun{animation:clay-sun-bob 2.6s ease-in-out infinite}
   .card.radio:is(:hover,:focus-visible) .art-frame{transform-origin:50% 92%;animation:radio-wake .85s ease-out both}
 }
 @keyframes clay-drizzle{0%{transform:translateY(-4%);opacity:0}16%{opacity:1}72%{opacity:1}100%{transform:translateY(8%);opacity:0}}
@@ -213,7 +213,7 @@ body[data-weather=rain] .weather i,body[data-weather=thunder] .weather i{width:1
 @keyframes fire-glow{from{opacity:.5;transform:scale(.87)}to{opacity:1;transform:scale(1.12)}}
 @keyframes clay-flame{0%,100%{opacity:.26}35%{opacity:.8}68%{opacity:.45}85%{opacity:.65}}
 @keyframes clay-ember{0%{opacity:0;transform:translate(-2%,4%) scale(1)}20%{opacity:1}70%{opacity:.8}100%{opacity:0;transform:translate(7%,-16%) scale(.98)}}
-@keyframes clay-sun-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6%)}}
+@keyframes clay-sun-bob{0%,19%,39%,100%{transform:translateY(0)}9%{transform:translateY(1.4%)}29%{transform:translateY(.9%)}}
 @keyframes radio-wake{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-3deg) scale(1.035)}55%{transform:rotate(2deg) scale(1.025)}78%{transform:rotate(-1deg) scale(1.01)}}
 @keyframes snowfall{0%{transform:translate3d(0,-8px,0);opacity:0}10%,87%{opacity:var(--flake-opacity)}100%{transform:translate3d(var(--drift),calc(100vh + 24px),0);opacity:0}}
 @keyframes rainfall{0%{transform:translate3d(0,-20px,0) rotate(12deg);opacity:0}8%,85%{opacity:.45}100%{transform:translate3d(-4vw,calc(100vh + 30px),0) rotate(12deg);opacity:0}}
