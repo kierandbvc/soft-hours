@@ -14,7 +14,7 @@ const sounds=[['rain','80'],['fire','100'],['brown','8'],['thunder','95'],['trai
  card.dataset.sound=sound;card.querySelector=s=>s==='.card-hit'?btn:slider;
  return {card,btn,slider,holder,sound};
 });
-for(const id of ['status','master-vol','pause-all-btn','transport-icon','atmosphere-panel','atmosphere-trigger','atmosphere-controls','season-override','decor-override','season-label','season-branch','bottom-branch'])ids[id]=el();
+for(const id of ['status','master-vol','pause-all-btn','transport-icon','atmosphere-panel','atmosphere-trigger','atmosphere-controls','season-override','decor-override','season-label','season-branch','season-sprig','bottom-branch'])ids[id]=el();
 ids['master-vol'].value='80';ids['master-vol'].parentElement=el();ids['atmosphere-controls'].hidden=true;
 ids['season-override'].querySelectorAll=()=>['auto','spring','summer','autumn','winter'].map(v=>Object.assign(el(),{value:v}));
 const doc=el();doc.body=el();doc.body.appendChild=()=>{};doc.querySelectorAll=s=>{assert.equal(s,'.card[data-sound]');return sounds.map(x=>x.card)};doc.getElementById=id=>ids[id];
@@ -44,7 +44,7 @@ brown.btn.dispatch('click');assert(brown.card.classList.contains('active'));cons
 brown.slider.value='20';brown.slider.dispatch('input');assert(Math.abs(brownGain.gain.value-.2*.175)<1e-8);
 button.dispatch('click');assert(directAudio[0].paused);assert(rain.card.classList.contains('active'));assert(brown.card.classList.contains('active'));assert.equal(gains[0].gain.value,0);assert(ids.status.textContent.startsWith('Paused'));
 button.dispatch('click');assert(!directAudio[0].paused);assert.equal(gains[0].gain.value,.4);assert.equal(rain.slider.value,'50');
-assert.equal(doc.body.dataset.weather,'rain');ids['season-override'].dispatch('change',{target:{value:'autumn'}});assert.equal(doc.body.dataset.season,'autumn');assert.equal(ids['season-label'].textContent,'Autumn');assert.equal(ids['season-branch'].getAttribute('src'),'assets/reverie/autumn.png');
+assert.equal(doc.body.dataset.weather,'rain');ids['season-override'].dispatch('change',{target:{value:'autumn'}});assert.equal(doc.body.dataset.season,'autumn');assert.equal(ids['season-label'].textContent,'Autumn');assert.equal(ids['season-branch'].getAttribute('src'),'assets/reverie/autumn.png');assert.equal(ids['season-sprig'].getAttribute('src'),'assets/reverie/autumn.png');assert.equal(ids['bottom-branch'].getAttribute('src'),'assets/reverie/autumn.png');
 ids['decor-override'].value='none';ids['decor-override'].dispatch('change');assert.equal(doc.body.dataset.decor,'none');assert(rain.card.classList.contains('active'));
 rain.btn.dispatch('click');assert(!rain.card.classList.contains('active'));assert(directAudio[0].paused);brown.btn.dispatch('click');assert(button.disabled);
 assert.equal(ids.status.textContent,'No sounds playing');assert.equal(doc.body.dataset.weather,'clear');

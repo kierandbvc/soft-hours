@@ -38,7 +38,7 @@ function currentAtmosphere(now){
 }
 const atmospherePanel=document.getElementById('atmosphere-panel'),atmosphereTrigger=document.getElementById('atmosphere-trigger');
 const atmosphereControls=document.getElementById('atmosphere-controls'),seasonSelect=document.getElementById('season-override'),decorSelect=document.getElementById('decor-override');
-const seasonLabel=document.getElementById('season-label'),seasonBranch=document.getElementById('season-branch'),bottomBranch=document.getElementById('bottom-branch');
+const seasonLabel=document.getElementById('season-label'),seasonBranch=document.getElementById('season-branch'),seasonSprig=document.getElementById('season-sprig'),bottomBranch=document.getElementById('bottom-branch');
 function applyAtmosphere(){
  const {season,sabbat}=currentAtmosphere();
  document.body.dataset.season=season;document.body.dataset.decor=decorChoice;
@@ -47,6 +47,7 @@ function applyAtmosphere(){
  atmosphereTrigger.title=sabbat?CELEBRATION_LABELS[sabbat]:'Choose season and decorations';
  const src='assets/reverie/'+season+'.png';
  if(seasonBranch.getAttribute('src')!==src)seasonBranch.setAttribute('src',src);
+ if(seasonSprig.getAttribute('src')!==src)seasonSprig.setAttribute('src',src);
  if(bottomBranch.getAttribute('src')!==src)bottomBranch.setAttribute('src',src);
  seasonSelect.querySelectorAll('input').forEach(input=>{input.checked=input.value===seasonChoice});
  decorSelect.value=decorChoice;
