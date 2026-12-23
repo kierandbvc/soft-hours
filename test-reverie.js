@@ -118,11 +118,14 @@ assert(css.includes('body[data-decor=auto] .world-landscape'));assert(css.includ
 assert.equal((html.match(/class="art-frame"/g)||[]).length,6);
 assert.equal((html.match(/class="art-original"/g)||[]).length,6);
 assert(css.includes('@media(prefers-reduced-motion:no-preference)'));
-for(const [sound,animation] of [['rain','clay-drizzle'],['thunder','clay-lightning'],['fire','clay-ember'],['brown','clay-wave'],['train','clay-rail']]){
+for(const [sound,animation] of [['rain','clay-drizzle'],['thunder','clay-lightning'],['fire','clay-ember'],['brown','clay-wave'],['train','clay-sun-bob']]){
  assert(css.includes('.card.'+sound+'.active:not(.art-paused):not(.art-muted)'));
  assert(css.includes('@keyframes '+animation));
 }
 assert(css.includes('.card.radio:is(:hover,:focus-visible) .radio-warmth'));assert(!css.includes('.card.radio.active'));
+assert(css.includes('clay-drizzle 2.9s linear infinite'));assert(css.includes('clay-drizzle 2.2s linear infinite'));
+assert(html.includes('art-piece rail-sun'));assert(html.includes('art-piece rail-land'));assert(!html.includes('rail-light'));assert(!css.includes('clay-rail'));
+assert(css.includes('animation:radio-wake'));assert(css.includes('@keyframes radio-wake'));
 assert(html.indexOf('class="world-landscape"')<html.indexOf('class="world-campfire"'));assert(!html.includes('class="campfire-clearing"'));assert(html.includes('class="campfire-flame"'));assert(css.includes('body[data-campfire=lit] .campfire-flame'));assert(css.includes('body[data-campfire=resting] .campfire-coals'));assert(!css.includes('body:not([data-season=winter]) .world-campfire'));
 const plate=fs.readFileSync(path.join(stage,'assets/reverie/quiet-winter-clearing.png'));assert.equal(plate.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(plate.readUInt32BE(16),1672);assert.equal(plate.readUInt32BE(20),941);
 for(const season of ['winter','spring','summer','autumn']){

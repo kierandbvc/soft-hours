@@ -137,13 +137,17 @@ h1{font-size:clamp(42px,3.7vw,61px);letter-spacing:-1.9px;font-weight:400;font-s
 .fire-body{clip-path:polygon(0 0,61% 0,61% 10%,71% 10%,71% 20%,86% 20%,100% 21%,100% 100%,0 100%)}
 .ember-one{clip-path:inset(0 23% 90% 62%)}
 .ember-two{clip-path:inset(11% 16% 80% 71%)}
-.flame-light,.storm-light,.rail-sun,.radio-warmth{position:absolute;inset:0;opacity:0;mask:var(--art-image) center/100% 100% no-repeat;mix-blend-mode:screen;pointer-events:none}
+.flame-light,.storm-light{position:absolute;inset:0;opacity:0;mask:var(--art-image) center/100% 100% no-repeat;mix-blend-mode:screen;pointer-events:none}
 .flame-light{background:radial-gradient(ellipse at 49% 53%,#ffc2479c,transparent 48%)}
 .storm-light{background:radial-gradient(ellipse at 47% 77%,#ffe29aa8,transparent 24%),radial-gradient(ellipse at 52% 40%,#c6d7e4a0,transparent 39%)}
-.rail-sun{background:radial-gradient(ellipse at 51% 25%,#ffcf6baa,transparent 37%)}
-.rail-light{position:absolute;left:47%;top:42%;width:7%;height:4%;border-radius:50%;background:radial-gradient(ellipse,#ffe7a3b0,transparent 72%);opacity:0}
-.radio-warmth{background:radial-gradient(ellipse at 51% 52%,#f9c95b94,transparent 38%);transition:opacity .45s ease}
-.card.radio:is(:hover,:focus-visible) .radio-warmth{opacity:.7}
+/* The sun dips behind the stationary hills. The foreground is drawn over it,
+   with a tiny overlap along the actual ridgeline to avoid a hairline seam. */
+.rail-sun{clip-path:polygon(0 0,100% 0,100% 25.5%,76% 25.5%,73% 25.1%,71% 25.9%,69% 27%,67% 28.1%,65% 30%,63% 31.6%,61% 33.2%,59% 34.1%,57% 34.8%,55% 35.6%,53% 36.9%,51% 37.8%,49% 37.8%,47% 37.2%,45% 36.4%,43% 35.6%,41% 34.8%,39% 33.5%,37% 32.1%,35% 30.8%,33% 29.6%,31% 28.9%,29% 28%,27% 27.8%,25% 27.4%,23% 27.4%,0 27.4%)}
+.rail-land{clip-path:polygon(0 26.4%,23% 26.4%,25% 26.4%,27% 26.8%,29% 27%,31% 27.9%,33% 28.6%,35% 29.8%,37% 31.1%,39% 32.5%,41% 33.8%,43% 34.6%,45% 35.4%,47% 36.2%,49% 36.8%,51% 36.8%,53% 35.9%,55% 34.6%,57% 33.8%,59% 33.1%,61% 32.2%,63% 30.6%,65% 29%,67% 27.1%,69% 26%,71% 24.9%,73% 24.1%,76% 24.5%,100% 24.5%,100% 100%,0 100%)}
+/* The radio is a link, not a playback channel. Its actual clay speaker glows
+   on approach, and the artwork gives a small, one-time tactile wiggle. */
+.radio-warmth{position:absolute;inset:0;pointer-events:none;background:var(--art-image) center/100% 100% no-repeat;clip-path:polygon(27% 27%,57% 27%,63% 32%,66% 39%,69% 51%,69% 68%,18% 68%,18% 55%,20% 43%,23% 34%);filter:brightness(1.45) saturate(1.18);opacity:0;transition:opacity .25s ease}
+.card.radio:is(:hover,:focus-visible) .radio-warmth{opacity:1}
 .card-title-line{display:flex;align-items:center;gap:7px;justify-content:space-between;pointer-events:none;min-width:0;container-type:inline-size}
 .card h2{font-size:clamp(22px,19cqi,35px);letter-spacing:-.45px;font-weight:400;line-height:1.03;margin:0;text-shadow:0 2px 2px #32201e65;min-width:0;white-space:nowrap}
 .card.thunder h2,.card.brown h2{font-size:clamp(16px,13.4cqi,27px);letter-spacing:-.45px}
@@ -187,11 +191,11 @@ body[data-weather=rain] .weather i,body[data-weather=thunder] .weather i{width:1
 /* Motion belongs to audible channels only. Muting, pausing or switching off a
    sound immediately restores the untouched static illustration. */
 @media(prefers-reduced-motion:no-preference){
-  .card:is(.rain,.thunder,.brown,.fire).active:not(.art-paused):not(.art-muted) .art-original{visibility:hidden}
-  .card:is(.rain,.thunder,.brown,.fire).active:not(.art-paused):not(.art-muted) .art-piece{display:block}
-  .card.rain.active:not(.art-paused):not(.art-muted) :is(.rain-drop-left,.rain-drop-center,.rain-drop-right){animation:clay-drizzle 2.9s steps(12,end) infinite}
+  .card:is(.rain,.thunder,.brown,.fire,.train).active:not(.art-paused):not(.art-muted) .art-original{visibility:hidden}
+  .card:is(.rain,.thunder,.brown,.fire,.train).active:not(.art-paused):not(.art-muted) .art-piece{display:block}
+  .card.rain.active:not(.art-paused):not(.art-muted) :is(.rain-drop-left,.rain-drop-center,.rain-drop-right){animation:clay-drizzle 2.9s linear infinite}
   .rain-drop-center{animation-delay:-1s!important}.rain-drop-right{animation-delay:-1.9s!important}
-  .card.thunder.active:not(.art-paused):not(.art-muted) :is(.storm-drop-left,.storm-drop-right){animation:clay-drizzle 2.2s steps(11,end) infinite}
+  .card.thunder.active:not(.art-paused):not(.art-muted) :is(.storm-drop-left,.storm-drop-right){animation:clay-drizzle 2.2s linear infinite}
   .storm-drop-right{animation-delay:-1.1s!important}
   .card.thunder.active:not(.art-paused):not(.art-muted) .storm-light{animation:clay-lightning 8.7s ease-in-out infinite}
   .card.brown.active:not(.art-paused):not(.art-muted) .wave{animation:clay-wave 3.8s steps(12,end) infinite}
@@ -200,8 +204,8 @@ body[data-weather=rain] .weather i,body[data-weather=thunder] .weather i{width:1
   .card.fire.active:not(.art-paused):not(.art-muted) .flame-light{animation:clay-flame 2.3s steps(8,end) infinite alternate}
   .card.fire.active:not(.art-paused):not(.art-muted) .fire-ember{animation:clay-ember 3.6s steps(14,end) infinite}
   .ember-two{animation-delay:-1.7s!important}
-  .card.train.active:not(.art-paused):not(.art-muted) .rail-light{animation:clay-rail 4.6s steps(18,end) infinite}
-  .card.train.active:not(.art-paused):not(.art-muted) .rail-sun{animation:clay-sun 6s ease-in-out infinite alternate}
+  .card.train.active:not(.art-paused):not(.art-muted) .rail-sun{animation:clay-sun-bob 5.6s ease-in-out infinite}
+  .card.radio:is(:hover,:focus-visible) .art-frame{transform-origin:50% 92%;animation:radio-wake .85s ease-out both}
 }
 @keyframes clay-drizzle{0%{transform:translateY(-4%);opacity:0}16%{opacity:1}72%{opacity:1}100%{transform:translateY(8%);opacity:0}}
 @keyframes clay-lightning{0%,68%,88%,100%{opacity:0}76%{opacity:.68}82%{opacity:.18}}
@@ -209,8 +213,8 @@ body[data-weather=rain] .weather i,body[data-weather=thunder] .weather i{width:1
 @keyframes fire-glow{from{opacity:.5;transform:scale(.87)}to{opacity:1;transform:scale(1.12)}}
 @keyframes clay-flame{0%,100%{opacity:.26}35%{opacity:.8}68%{opacity:.45}85%{opacity:.65}}
 @keyframes clay-ember{0%{opacity:0;transform:translate(-2%,4%) scale(1)}20%{opacity:1}70%{opacity:.8}100%{opacity:0;transform:translate(7%,-16%) scale(.98)}}
-@keyframes clay-rail{0%{opacity:0;transform:translate(0,0) scale(.4)}18%{opacity:.7}62%{opacity:.55}100%{opacity:0;transform:translate(0,1100%) scale(2.1)}}
-@keyframes clay-sun{from{opacity:.08}to{opacity:.42}}
+@keyframes clay-sun-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6%)}}
+@keyframes radio-wake{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-3deg) scale(1.035)}55%{transform:rotate(2deg) scale(1.025)}78%{transform:rotate(-1deg) scale(1.01)}}
 @keyframes snowfall{0%{transform:translate3d(0,-8px,0);opacity:0}10%,87%{opacity:var(--flake-opacity)}100%{transform:translate3d(var(--drift),calc(100vh + 24px),0);opacity:0}}
 @keyframes rainfall{0%{transform:translate3d(0,-20px,0) rotate(12deg);opacity:0}8%,85%{opacity:.45}100%{transform:translate3d(-4vw,calc(100vh + 30px),0) rotate(12deg);opacity:0}}
 @keyframes moth-sway{0%,10%{transform:rotate(8deg) translate(0,0)}50%{transform:rotate(13deg) translate(3px,-3px)}100%{transform:rotate(6deg) translate(0,1px)}}
