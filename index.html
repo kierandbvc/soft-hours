@@ -120,7 +120,10 @@
     <section id="sound-grid" class="grid" aria-label="Ambient sounds">
       <article class="card rain" data-sound="rain">
         <button type="button" class="card-hit" aria-label="Turn Rain on" aria-pressed="false"></button>
-        <div class="card-art"><img src="assets/reverie/rain.png" alt="" draggable="false"></div>
+        <div class="card-art" aria-hidden="true"><div class="art-frame">
+          <img class="art-original" src="assets/reverie/rain.png" alt="" draggable="false">
+          <span class="art-piece rain-cloud"></span><span class="art-piece rain-drop-left"></span><span class="art-piece rain-drop-center"></span><span class="art-piece rain-drop-right"></span>
+        </div></div>
         <div class="card-body">
           <div class="card-title-line"><h2>Rain</h2><span class="indicator" aria-hidden="true"></span></div>
           <div class="slider-wrap"><input type="range" min="0" max="100" value="80" aria-label="Rain volume"></div>
@@ -128,7 +131,10 @@
       </article>
       <article class="card fire" data-sound="fire">
         <button type="button" class="card-hit" aria-label="Turn Crackling Fire on" aria-pressed="false"></button>
-        <div class="card-art"><img src="assets/reverie/fire.png" alt="" draggable="false"></div>
+        <div class="card-art" aria-hidden="true"><div class="art-frame">
+          <img class="art-original" src="assets/reverie/fire.png" alt="" draggable="false">
+          <span class="art-piece fire-body"></span><span class="art-piece fire-ember ember-one"></span><span class="art-piece fire-ember ember-two"></span><span class="flame-light"></span>
+        </div></div>
         <div class="card-body">
           <div class="card-title-line"><h2>Fire</h2><span class="indicator" aria-hidden="true"></span></div>
           <div class="slider-wrap"><input type="range" min="0" max="100" value="100" aria-label="Fire volume"></div>
@@ -136,7 +142,10 @@
       </article>
       <article class="card brown" data-sound="brown">
         <button type="button" class="card-hit" aria-label="Turn Brown Noise on" aria-pressed="false"></button>
-        <div class="card-art"><img src="assets/reverie/brown.png" alt="" draggable="false"></div>
+        <div class="card-art" aria-hidden="true"><div class="art-frame">
+          <img class="art-original" src="assets/reverie/brown.png" alt="" draggable="false">
+          <span class="art-piece wave wave-one"></span><span class="art-piece wave wave-two"></span><span class="art-piece wave wave-three"></span>
+        </div></div>
         <div class="card-body">
           <div class="card-title-line"><h2>Brown Noise</h2><span class="indicator" aria-hidden="true"></span></div>
           <div class="slider-wrap"><input type="range" min="0" max="100" value="8" aria-label="Brown noise volume"></div>
@@ -144,7 +153,10 @@
       </article>
       <article class="card thunder" data-sound="thunder">
         <button type="button" class="card-hit" aria-label="Turn Thunderstorm on" aria-pressed="false"></button>
-        <div class="card-art"><img src="assets/reverie/thunder.png" alt="" draggable="false"></div>
+        <div class="card-art" aria-hidden="true"><div class="art-frame">
+          <img class="art-original" src="assets/reverie/thunder.png" alt="" draggable="false">
+          <span class="art-piece storm-cloud"></span><span class="art-piece storm-drop-left"></span><span class="art-piece storm-drop-right"></span><span class="storm-light"></span>
+        </div></div>
         <div class="card-body">
           <div class="card-title-line"><h2>Thunderstorm</h2><span class="indicator" aria-hidden="true"></span></div>
           <div class="slider-wrap"><input type="range" min="0" max="100" value="95" aria-label="Thunderstorm volume"></div>
@@ -152,14 +164,19 @@
       </article>
       <article class="card train" data-sound="train">
         <button type="button" class="card-hit" aria-label="Turn Railroad on" aria-pressed="false"></button>
-        <div class="card-art"><img src="assets/reverie/train.png" alt="" draggable="false"></div>
+        <div class="card-art" aria-hidden="true"><div class="art-frame">
+          <img class="art-original" src="assets/reverie/train.png" alt="" draggable="false">
+          <span class="rail-light"></span><span class="rail-sun"></span>
+        </div></div>
         <div class="card-body">
           <div class="card-title-line"><h2>Railroad</h2><span class="indicator" aria-hidden="true"></span></div>
           <div class="slider-wrap"><input type="range" min="0" max="100" value="40" aria-label="Railroad volume"></div>
         </div>
       </article>
       <a class="card radio" id="radio-card" href="https://www.youtube.com/@LofiGirl/streams" target="_blank" rel="noopener noreferrer" aria-label="Open lo-fi radio live stream in a new tab">
-        <div class="card-art"><img src="assets/reverie/radio.png" alt="" draggable="false"></div>
+        <div class="card-art" aria-hidden="true"><div class="art-frame">
+          <img class="art-original" src="assets/reverie/radio.png" alt="" draggable="false"><span class="radio-warmth"></span>
+        </div></div>
         <div class="card-body">
           <div class="card-title-line"><h2>Radio</h2><span class="radio-arrow" aria-hidden="true">↗</span></div>
           <span class="radio-description">Live stream</span>

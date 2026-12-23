@@ -34,16 +34,26 @@ const context=vm.createContext({document:doc,window:{AudioContext:Ctx},Audio:Aud
 vm.runInContext(fs.readFileSync(path.join(stage,'audio-engine.js'),'utf8'),context,{filename:'audio-engine.js'});
 vm.runInContext(fs.readFileSync(path.join(stage,'reverie.js'),'utf8'),context,{filename:'reverie.js'});
 const rain=sounds[0],brown=sounds[2],button=ids['pause-all-btn'],master=ids['master-vol'];
+const artMoving=({card})=>card.classList.contains('active')&&!card.classList.contains('art-paused')&&!card.classList.contains('art-muted');
 assert(button.disabled);assert.equal(ids.status.textContent,'No sounds playing');assert.equal(doc.body.dataset.campfire,'off');
+assert(sounds.every(s=>!artMoving(s)));
 rain.btn.dispatch('click');
 assert(rain.card.classList.contains('active'));assert.equal(rain.btn.getAttribute('aria-pressed'),'true');assert(!button.disabled);
+assert(artMoving(rain));assert(sounds.slice(1).every(s=>!artMoving(s)));
 assert(directAudio[0].src.endsWith('595717__lynks__soft-rain-loop.mp3'));assert.equal(directAudio[0].paused,false);assert(Math.abs(directAudio[0].volume-.64)<1e-8);
 rain.slider.value='50';rain.slider.dispatch('input');assert(rain.card.classList.contains('active'));assert.equal(store.get('softHoursVolume:rain'),'50');assert(Math.abs(directAudio[0].volume-.4)<1e-8);
 master.value='40';master.dispatch('input');assert(Math.abs(directAudio[0].volume-.2)<1e-8);
 brown.btn.dispatch('click');assert(brown.card.classList.contains('active'));const brownGain=gains[gains.length-1];assert(Math.abs(brownGain.gain.value-.08*.175)<1e-8);
+assert(artMoving(brown));
 brown.slider.value='20';brown.slider.dispatch('input');assert(Math.abs(brownGain.gain.value-.2*.175)<1e-8);
 button.dispatch('click');assert(directAudio[0].paused);assert(rain.card.classList.contains('active'));assert(brown.card.classList.contains('active'));assert.equal(gains[0].gain.value,0);assert(ids.status.textContent.startsWith('Paused'));
+assert(sounds.every(s=>!artMoving(s)));assert(rain.card.classList.contains('art-paused'));assert(brown.card.classList.contains('art-paused'));
 button.dispatch('click');assert(!directAudio[0].paused);assert.equal(gains[0].gain.value,.4);assert.equal(rain.slider.value,'50');
+assert(artMoving(rain)&&artMoving(brown));
+rain.slider.value='0';rain.slider.dispatch('input');assert(!artMoving(rain)&&artMoving(brown));
+rain.slider.value='50';rain.slider.dispatch('input');assert(artMoving(rain));
+master.value='0';master.dispatch('input');assert(sounds.every(s=>!artMoving(s)));
+master.value='40';master.dispatch('input');assert(artMoving(rain)&&artMoving(brown));
 assert.equal(doc.body.dataset.weather,'rain');
 for(const [season,label] of [['winter','Winter'],['spring','Spring'],['summer','Summer'],['autumn','Autumn']]){
  ids['season-override'].dispatch('change',{target:{value:season}});
@@ -77,6 +87,7 @@ rain.btn.dispatch('click');assert(!rain.card.classList.contains('active'));asser
 assert.equal(ids.status.textContent,'No sounds playing');assert.equal(doc.body.dataset.weather,'clear');
 for(const [sound,recording] of [['fire','729396__heckfricker__campfire-02.mp3'],['train','737954__qubodup__train-driving-by-loop.mp3'],['thunder','21043__acclivity__stormloop22jul06.mp3']]){
  const s=sounds.find(v=>v.sound===sound);s.btn.dispatch('click');assert(s.card.classList.contains('active'));assert(directAudio.at(-1).src.endsWith(recording));
+ assert(artMoving(s));
  s.slider.value='36';s.slider.dispatch('input');assert.equal(store.get('softHoursVolume:'+sound),'36');const expected=.36*.4*({fire:6,train:.5,thunder:1}[sound]);assert(Math.abs(directAudio.at(-1).volume-expected)<1e-8);
  if(sound==='fire'){
   assert.equal(doc.body.dataset.campfire,'lit');const glow=Number(doc.body.style.getPropertyValue?doc.body.style.getPropertyValue('--campfire-energy'):doc.body.style.props['--campfire-energy']);assert(glow>.55&&glow<1);
@@ -84,17 +95,18 @@ for(const [sound,recording] of [['fire','729396__heckfricker__campfire-02.mp3'],
    ids['season-override'].dispatch('change',{target:{value:season}});
    assert.equal(doc.body.dataset.campfire,'lit');assert(s.card.classList.contains('active'));assert(!directAudio.at(-1).paused);
   }
-  s.slider.value='0';s.slider.dispatch('input');assert.equal(doc.body.dataset.campfire,'resting');assert.equal(directAudio.at(-1).volume,0);
-  s.slider.value='36';s.slider.dispatch('input');assert.equal(doc.body.dataset.campfire,'lit');
-  master.value='0';master.dispatch('input');assert.equal(doc.body.dataset.campfire,'resting');assert.equal(directAudio.at(-1).volume,0);
-  master.value='40';master.dispatch('input');assert.equal(doc.body.dataset.campfire,'lit');
-  button.dispatch('click');assert.equal(doc.body.dataset.campfire,'resting');assert(directAudio.at(-1).paused);
-  button.dispatch('click');assert.equal(doc.body.dataset.campfire,'lit');assert(!directAudio.at(-1).paused);
+  s.slider.value='0';s.slider.dispatch('input');assert.equal(doc.body.dataset.campfire,'resting');assert.equal(directAudio.at(-1).volume,0);assert(!artMoving(s));
+  s.slider.value='36';s.slider.dispatch('input');assert.equal(doc.body.dataset.campfire,'lit');assert(artMoving(s));
+  master.value='0';master.dispatch('input');assert.equal(doc.body.dataset.campfire,'resting');assert.equal(directAudio.at(-1).volume,0);assert(!artMoving(s));
+  master.value='40';master.dispatch('input');assert.equal(doc.body.dataset.campfire,'lit');assert(artMoving(s));
+  button.dispatch('click');assert.equal(doc.body.dataset.campfire,'resting');assert(directAudio.at(-1).paused);assert(!artMoving(s));
+  button.dispatch('click');assert.equal(doc.body.dataset.campfire,'lit');assert(!directAudio.at(-1).paused);assert(artMoving(s));
   ids['decor-override'].value='none';ids['decor-override'].dispatch('change');assert.equal(doc.body.dataset.campfire,'lit');assert(s.card.classList.contains('active'));
   ids['decor-override'].value='auto';ids['decor-override'].dispatch('change');
  }else assert.equal(doc.body.dataset.campfire,'off');
  if(sound==='thunder')assert.equal(doc.body.dataset.weather,'thunder');
  s.btn.dispatch('click');assert(!s.card.classList.contains('active'));assert(directAudio.at(-1).paused);
+ assert(!artMoving(s));
  assert.equal(doc.body.dataset.campfire,'off');
 }
 assert(button.disabled);assert.equal(doc.body.dataset.weather,'clear');assert.equal(store.get('softHoursVolume:master'),'40');
@@ -103,6 +115,14 @@ const css=fs.readFileSync(path.join(stage,'reverie.css'),'utf8');
 assert.equal(html.split('https://www.youtube.com/@LofiGirl/streams').length-1,1);assert(html.includes('id="radio-card"'));assert(!html.includes('class="lofi-link"'));
 assert(html.indexOf('class="world"')<html.indexOf('class="app"'));assert(!html.includes('class="season-branch"'));assert.equal((html.match(/--rain-time:/g)||[]).length,48);
 assert(css.includes('body[data-decor=auto] .world-landscape'));assert(css.includes('prefers-reduced-motion:reduce'));
+assert.equal((html.match(/class="art-frame"/g)||[]).length,6);
+assert.equal((html.match(/class="art-original"/g)||[]).length,6);
+assert(css.includes('@media(prefers-reduced-motion:no-preference)'));
+for(const [sound,animation] of [['rain','clay-drizzle'],['thunder','clay-lightning'],['fire','clay-ember'],['brown','clay-wave'],['train','clay-rail']]){
+ assert(css.includes('.card.'+sound+'.active:not(.art-paused):not(.art-muted)'));
+ assert(css.includes('@keyframes '+animation));
+}
+assert(css.includes('.card.radio:is(:hover,:focus-visible) .radio-warmth'));assert(!css.includes('.card.radio.active'));
 assert(html.indexOf('class="world-landscape"')<html.indexOf('class="world-campfire"'));assert(!html.includes('class="campfire-clearing"'));assert(html.includes('class="campfire-flame"'));assert(css.includes('body[data-campfire=lit] .campfire-flame'));assert(css.includes('body[data-campfire=resting] .campfire-coals'));assert(!css.includes('body:not([data-season=winter]) .world-campfire'));
 const plate=fs.readFileSync(path.join(stage,'assets/reverie/quiet-winter-clearing.png'));assert.equal(plate.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(plate.readUInt32BE(16),1672);assert.equal(plate.readUInt32BE(20),941);
 for(const season of ['winter','spring','summer','autumn']){
