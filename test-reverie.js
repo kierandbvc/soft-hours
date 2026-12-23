@@ -52,6 +52,25 @@ for(const [season,label] of [['winter','Winter'],['spring','Spring'],['summer','
 }
 assert.equal(vm.runInContext('automaticAtmosphere(new Date(2026,11,22)).season',context),'winter');
 assert.equal(vm.runInContext('automaticAtmosphere(new Date(2026,6,22)).season',context),'summer');
+// Every astronomical transition from the reference table selects the correct
+// hemisphere's season, including UTC midnight rollover in September 2026.
+for(const [iso,previous,next] of [
+ ['2026-03-20T14:46:00Z','winter','spring'],
+ ['2026-06-21T08:24:00Z','spring','summer'],
+ ['2026-09-23T00:05:00Z','summer','autumn'],
+ ['2026-12-21T20:50:00Z','autumn','winter'],
+ ['2027-12-22T02:42:00Z','autumn','winter']
+]){
+ const instant=Date.parse(iso);
+ assert.equal(vm.runInContext('astronomicalSeason(new Date('+(instant-1)+'))',context),previous);
+ assert.equal(vm.runInContext('astronomicalSeason(new Date('+instant+'))',context),next);
+}
+assert.equal(vm.runInContext('astronomicalSeason(new Date("2036-04-01T12:00:00Z"))',context),'spring');
+assert.equal(vm.runInContext('astronomicalSeason(new Date("2036-12-26T12:00:00Z"))',context),'winter');
+ids['season-override'].dispatch('change',{target:{value:'auto'}});
+assert.equal(store.get('softHoursAtmosphereSeason'),'auto');
+assert.equal(doc.body.dataset.season,vm.runInContext('automaticAtmosphere(new Date()).season',context));
+assert(rain.card.classList.contains('active'));assert(!directAudio[0].paused);
 ids['decor-override'].value='none';ids['decor-override'].dispatch('change');assert.equal(doc.body.dataset.decor,'none');assert.equal(store.get('softHoursAtmosphereDecor'),'none');assert.equal(doc.body.dataset.weather,'rain');assert(rain.card.classList.contains('active'));
 ids['decor-override'].value='auto';ids['decor-override'].dispatch('change');assert.equal(doc.body.dataset.decor,'auto');
 rain.btn.dispatch('click');assert(!rain.card.classList.contains('active'));assert(directAudio[0].paused);brown.btn.dispatch('click');assert(button.disabled);
@@ -61,6 +80,10 @@ for(const [sound,recording] of [['fire','729396__heckfricker__campfire-02.mp3'],
  s.slider.value='36';s.slider.dispatch('input');assert.equal(store.get('softHoursVolume:'+sound),'36');const expected=.36*.4*({fire:6,train:.5,thunder:1}[sound]);assert(Math.abs(directAudio.at(-1).volume-expected)<1e-8);
  if(sound==='fire'){
   assert.equal(doc.body.dataset.campfire,'lit');const glow=Number(doc.body.style.getPropertyValue?doc.body.style.getPropertyValue('--campfire-energy'):doc.body.style.props['--campfire-energy']);assert(glow>.55&&glow<1);
+  for(const season of ['winter','spring','summer','autumn','auto']){
+   ids['season-override'].dispatch('change',{target:{value:season}});
+   assert.equal(doc.body.dataset.campfire,'lit');assert(s.card.classList.contains('active'));assert(!directAudio.at(-1).paused);
+  }
   s.slider.value='0';s.slider.dispatch('input');assert.equal(doc.body.dataset.campfire,'resting');assert.equal(directAudio.at(-1).volume,0);
   s.slider.value='36';s.slider.dispatch('input');assert.equal(doc.body.dataset.campfire,'lit');
   master.value='0';master.dispatch('input');assert.equal(doc.body.dataset.campfire,'resting');assert.equal(directAudio.at(-1).volume,0);
@@ -78,10 +101,21 @@ assert(button.disabled);assert.equal(doc.body.dataset.weather,'clear');assert.eq
 const html=fs.readFileSync(path.join(stage,'index.html'),'utf8');
 const css=fs.readFileSync(path.join(stage,'reverie.css'),'utf8');
 assert(html.includes('https://www.youtube.com/@LofiGirl/streams'));
-assert(html.indexOf('class="world"')<html.indexOf('class="app"'));assert(!html.includes('class="season-branch"'));assert.equal((html.match(/<i style="--x:/g)||[]).length,48);
-assert(css.includes('body[data-season=winter][data-decor=auto] .world-landscape'));assert(css.includes('assets/reverie/quiet-winter-clearing.png'));assert(css.includes('prefers-reduced-motion:reduce'));
-assert(/class="world-landscape">\s*<div class="world-campfire">/.test(html));assert(!html.includes('class="campfire-clearing"'));assert(html.includes('class="campfire-flame"'));assert(css.includes('body[data-campfire=lit] .campfire-flame'));assert(css.includes('body[data-campfire=resting] .campfire-coals'));
+assert(html.indexOf('class="world"')<html.indexOf('class="app"'));assert(!html.includes('class="season-branch"'));assert.equal((html.match(/--rain-time:/g)||[]).length,48);
+assert(css.includes('body[data-decor=auto] .world-landscape'));assert(css.includes('prefers-reduced-motion:reduce'));
+assert(html.indexOf('class="world-landscape"')<html.indexOf('class="world-campfire"'));assert(!html.includes('class="campfire-clearing"'));assert(html.includes('class="campfire-flame"'));assert(css.includes('body[data-campfire=lit] .campfire-flame'));assert(css.includes('body[data-campfire=resting] .campfire-coals'));assert(!css.includes('body:not([data-season=winter]) .world-campfire'));
 const plate=fs.readFileSync(path.join(stage,'assets/reverie/quiet-winter-clearing.png'));assert.equal(plate.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(plate.readUInt32BE(16),1672);assert.equal(plate.readUInt32BE(20),941);
+for(const season of ['winter','spring','summer','autumn']){
+ const f='landscape-'+season+'.png',img=fs.readFileSync(path.join(stage,'assets/reverie',f));
+ assert.equal(img.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert(Math.abs(img.readUInt32BE(16)-1672)<=1);assert.equal(img.readUInt32BE(20),941);
+ assert(html.includes('season-plate plate-'+season));assert(css.includes('assets/reverie/'+f));
+ assert(css.includes('body[data-season='+season+'] .plate-'+season));
+}
+for(const sprite of ['chickadee','butterfly','petal','dragonfly','oak-leaf']){
+ const f=sprite+'.png',img=fs.readFileSync(path.join(stage,'assets/reverie',f));
+ assert.equal(img.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(img[25],6); // RGBA PNG
+ assert(html.includes('assets/reverie/'+f)||css.includes('assets/reverie/'+f));
+}
 for(const f of ['rain','fire','brown','thunder','train','radio','clay-card','knob','master','moon','moth','snail','quiet-winter','quiet-winter-clearing','campfire-flame','spring','summer','autumn','winter'])assert(fs.existsSync(path.join(stage,'assets/reverie',f+'.png')),f+' missing');
 for(const f of ['595717__lynks__soft-rain-loop.mp3','729396__heckfricker__campfire-02.mp3','737954__qubodup__train-driving-by-loop.mp3','21043__acclivity__stormloop22jul06.mp3'])assert(fs.statSync(path.join(stage,f)).size>0,f+' missing');
 console.log('PASS: original recording selection and volume math, Brown Noise synthesis control, mixer toggle, independent slider, master pause and resume, saved volumes, seasonal switching, decoration visibility, weather and campfire states, radio link, asset references.');
