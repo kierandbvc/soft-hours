@@ -100,7 +100,7 @@ for(const [sound,recording] of [['fire','729396__heckfricker__campfire-02.mp3'],
 assert(button.disabled);assert.equal(doc.body.dataset.weather,'clear');assert.equal(store.get('softHoursVolume:master'),'40');
 const html=fs.readFileSync(path.join(stage,'index.html'),'utf8');
 const css=fs.readFileSync(path.join(stage,'reverie.css'),'utf8');
-assert(html.includes('https://www.youtube.com/@LofiGirl/streams'));
+assert.equal(html.split('https://www.youtube.com/@LofiGirl/streams').length-1,1);assert(html.includes('id="radio-card"'));assert(!html.includes('class="lofi-link"'));
 assert(html.indexOf('class="world"')<html.indexOf('class="app"'));assert(!html.includes('class="season-branch"'));assert.equal((html.match(/--rain-time:/g)||[]).length,48);
 assert(css.includes('body[data-decor=auto] .world-landscape'));assert(css.includes('prefers-reduced-motion:reduce'));
 assert(html.indexOf('class="world-landscape"')<html.indexOf('class="world-campfire"'));assert(!html.includes('class="campfire-clearing"'));assert(html.includes('class="campfire-flame"'));assert(css.includes('body[data-campfire=lit] .campfire-flame'));assert(css.includes('body[data-campfire=resting] .campfire-coals'));assert(!css.includes('body:not([data-season=winter]) .world-campfire'));

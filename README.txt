@@ -14,7 +14,7 @@ HOW TO OPEN
    a manual choice stays in place until you change it or select Auto again.
    Set Decorations = None to hide the scenery and critters without affecting
    sound playback or rain/thunder/snow weather animation.
-5. Radio and Lo-fi radio open the existing external live-stream link.
+5. The Radio card opens the existing external lo-fi live-stream link.
 
 The four original local MP3 recordings are included. When opened directly
 as a file, the browser is given the originals via native HTML Audio.
@@ -46,7 +46,7 @@ WHAT CHANGED
   indicators and recessed sliders. Desktop proportions reserve space for
   the scenery on each side and beneath the master controls.
 - Whole-card sound toggles, separate sliders, master pause/resume,
-  season/decor popover, external Radio and Lo-fi radio links.
+  season/decor popover, external lo-fi stream via the Radio card.
 - Gentle seasonal and sound-responsive animation with reduced-motion
   support.
 - Auto checks the astronomical season on launch, every minute and when the
